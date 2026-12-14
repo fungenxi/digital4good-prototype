@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital4Good</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/d4g-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, plain, civic. IDEA the Digital4Good site itself, page by page.
+   PICTURE the canvas pages, unchanged. COLOUR white with raspberry #C8175D.
+   TYPE Inter. LAYOUT centred sections, up to 1240px; one column on phones. */
+:root{color-scheme:light}
+html,body{margin:0;background:#FFFFFF;color:#1A1A1A;font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{overflow-x:clip}
+img{max-width:100%}
+#d4g-load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;z-index:50;transition:opacity .25s}
+#d4g-load span{width:28px;height:28px;border-radius:50%;border:3px solid #F9D3E1;border-top-color:#C8175D;animation:d4gspin .8s linear infinite}
+#d4g-load.off{opacity:0;pointer-events:none}
+@keyframes d4gspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#d4g-load span{animation:none}}
+</style>
+<style id="d4g-page"></style>
+</head>
+<body>
+<div id="d4g-load" role="status" aria-label="Loading"><span></span></div>
+<div id="app"></div>
+<script>
+{
+  const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'giving', 'about', 'admin', 'login', 'profile'];
+  const REG = {};
+  const app = document.getElementById('app'), pageCss = document.getElementById('d4g-page'), loader = document.getElementById('d4g-load');
+  let cur = null, comp = null, tpl = null, want = null, pending = false;
+  let signedIn = false;
+  try { signedIn = localStorage.getItem('d4g-auth') === '1'; } catch (e) {}
+  const authClass = () => document.documentElement.classList.toggle('d4g-out', !signedIn);
+
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(o) { if (typeof o === 'function') o = o(this.state, this.props); this.state = Object.assign({}, this.state, o); if (this.__r) this.__r(); }
+  }
+  window.DCLogic = DCLogic;
+
+  const WHOLE = /^\{\{\s*([^{}]+?)\s*\}\}$/, HOLE = /\{\{\s*([^{}]+?)\s*\}\}/g;
+  const look = (p, sc) => {
+    if (p === 'true') return true; if (p === 'false') return false; if (p === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(p)) return +p;
+    const ps = p.split('.'); let v;
+    for (let i = sc.length - 1; i >= 0; i--) { if (sc[i] && Object.prototype.hasOwnProperty.call(sc[i], ps[0])) { v = sc[i][ps[0]]; break; } }
+    for (let k = 1; k < ps.length && v != null; k++) v = v[ps[k]];
+    return v;
+  };
+  const str = v => (v == null || v === false) ? '' : String(v);
+
+  // template node -> fresh DOM nodes, with holes filled
+  const build = (node, sc, out) => {
+    if (node.nodeType === 3) { const t = node.nodeValue; out.appendChild(document.createTextNode(t.indexOf('{{') < 0 ? t : t.replace(HOLE, (m, p) => str(look(p, sc))))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-for') {
+      const list = look((node.getAttribute('list') || '').replace(/[{}\s]/g, ''), sc), as = node.getAttribute('as') || 'item';
+      if (list && list.forEach) list.forEach(item => { const s = sc.concat([{ [as]: item }]); node.childNodes.forEach(c => build(c, s, out)); });
+      return;
+    }
+    if (tag === 'sc-if') { if (look((node.getAttribute('value') || '').replace(/[{}\s]/g, ''), sc)) node.childNodes.forEach(c => build(c, sc, out)); return; }
+    const el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(tag);
+    const a = {}, h = {};
+    for (const at of node.attributes) {
+      const n = at.name, raw = at.value, w = raw.match(WHOLE);
+      if (w) {
+        const v = look(w[1], sc);
+        if (n.slice(0, 2) === 'on') { if (typeof v === 'function') h[n] = n === 'onsubmit' ? (e => { e.preventDefault(); v(e); }) : v; continue; }
+        if (v === false || v == null) continue;
+        a[n] = v === true ? '' : String(v);
+      } else a[n] = raw.indexOf('{{') < 0 ? raw : raw.replace(HOLE, (m, p) => str(look(p, sc)));
+    }
+    for (const n in a) { try { el.setAttribute(n, a[n]); } catch (e) {} }
+    for (const n in h) el[n] = h[n];
+    el._a = a; el._h = h;
+    node.childNodes.forEach(c => build(c, sc, el));
+    if (tag === 'select') el._sel = true;
+    out.appendChild(el);
+  };
+
+  // bring the live DOM in line with a fresh render, keeping what scripts added
+  const same = (l, n) => l.nodeType === n.nodeType && (l.nodeType !== 1 || (l.namespaceURI === n.namespaceURI && l.localName === n.localName));
+  const patch = (l, n) => {
+    if (l.nodeType === 3) { if (l.nodeValue !== n.nodeValue) l.nodeValue = n.nodeValue; return; }
+    const pa = l._a || {}, na = n._a || {};
+    for (const k in na) if (pa[k] !== na[k]) {
+      try { l.setAttribute(k, na[k]); } catch (e) {}
+      if (k === 'value' && 'value' in l && l.value !== na[k]) l.value = na[k];
+      if (k === 'checked') l.checked = true;
+    }
+    for (const k in pa) if (!(k in na)) { l.removeAttribute(k); if (k === 'checked') l.checked = false; }
+    l._a = na;
+    const ph = l._h || {}, nh = n._h || {};
+    for (const k in ph) if (!(k in nh)) l[k] = null;
+    for (const k in nh) l[k] = nh[k];
+    l._h = nh;
+    kids(l, n);
+  };
+  const kids = (l, n) => {
+    const lc = Array.from(l.childNodes).filter(x => x.nodeType === 1 || x.nodeType === 3), nc = Array.from(n.childNodes);
+    nc.forEach((x, i) => { const y = lc[i]; if (!y) l.appendChild(x); else if (same(y, x)) patch(y, x); else l.replaceChild(x, y); });
+    for (let j = nc.length; j < lc.length; j++) lc[j].remove();
+  };
+
+  const render = () => {
+    pending = false;
+    if (!comp) return;
+    let vals;
+    try { vals = comp.renderVals(); } catch (e) { console.error(e); return; }
+    const box = document.createElement('div');
+    tpl.content.childNodes.forEach(c => build(c, [vals], box));
+    kids(app, box);
+  };
+  const schedule = c => () => { if (c !== comp || pending) return; pending = true; Promise.resolve().then(render); };
+
+  const mount = route => {
+    const p = REG[route]; if (!p || want !== route) return;
+    if (comp && comp.componentWillUnmount) { try { comp.componentWillUnmount(); } catch (e) {} }
+    comp = null; app.textContent = ''; document.documentElement.className = ''; authClass();
+    pageCss.textContent = p.meta.css; document.title = p.meta.title;
+    tpl = document.createElement('template'); tpl.innerHTML = p.meta.html;
+    const C = p.factory(DCLogic);
+    comp = new C({}); comp.__r = schedule(comp);
+    cur = route; render();
+    window.scrollTo(0, 0);
+    loader.classList.add('off');
+    if (comp.componentDidMount) { try { comp.componentDidMount(); } catch (e) { console.error(e); } }
+    if (!mount.warm) { mount.warm = true; setTimeout(() => ROUTES.forEach(fetchPage), 1200); }
+  };
+  const fetchPage = route => {
+    if (REG[route] || fetchPage[route]) return; fetchPage[route] = 1;
+    const s = document.createElement('script'); s.src = 'pages/' + route + '.js'; s.async = true;
+    s.onerror = () => { fetchPage[route] = 0; };
+    document.head.appendChild(s);
+  };
+  const PRE = (window.D4G && window.D4G.q) || [];
+  window.D4G = { auth(v) { signedIn = !!v; try { localStorage.setItem('d4g-auth', signedIn ? '1' : '0'); } catch (e) {} authClass(); }, page(meta, factory) { REG[meta.route] = { meta, factory }; if (want === meta.route && cur !== meta.route) mount(meta.route); } };
+
+  const go = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && ROUTES.indexOf(h) < 0) { const el = document.getElementById(h); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
+    const r = ROUTES.indexOf(h) >= 0 ? h : 'home';
+    if (r === cur) { window.scrollTo(0, 0); return; }
+    want = r;
+    if (REG[r]) mount(r); else { loader.classList.remove('off'); fetchPage(r); }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href === '#' || href === '') { e.preventDefault(); return; }
+    if (href.charAt(0) === '#' && href.slice(1) === cur) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  PRE.forEach(p => { REG[p[0].route] = { meta: p[0], factory: p[1] }; });
+  window.addEventListener('hashchange', go);
+  go();
+}
+</script>
+</body>
+</html>
