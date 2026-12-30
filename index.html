@@ -39,6 +39,78 @@ img{max-width:100%}
 /* entrances wait until the page is uncovered */
 .d4g-hold #app *,.d4g-hold #app *::before,.d4g-hold #app *::after{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){.d4g-pc,.d4g-lt,.d4g-settle{animation:none !important}}
+#app .ph{overflow:hidden}
+/* ---------- Phones (up to 599px). Shared by every page; tablet and desktop are untouched. ---------- */
+@media (hover:none){#app .hvOnly{display:none}}
+@media (max-width:599px){
+#d4g-intro svg{width:80vw}
+#app [style*="padding: 6px 32px"]{padding:6px 20px !important;font-size:11px !important}
+#app .nav,#app header:not(article header)>*{padding-left:20px !important;padding-right:20px !important}
+#app header:not(article header) a{white-space:nowrap;font-size:14px}
+#app div:has(>.fbar){padding-left:20px !important;padding-right:20px !important}#app section:has(.fbar){padding-left:0 !important;padding-right:0 !important}
+#app footer>div{padding:32px 20px !important}
+#app input,#app select,#app textarea{font-size:16px !important} /* stops iPhones zooming in on tap */
+/* swipe rows: the next card always shows at the edge */
+#app .frame>.g3,#app .stG,#app .pgrid,#app #stories .g3[style*="display: grid"]{display:flex !important;align-items:stretch;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+#app .frame>.g3::-webkit-scrollbar,#app .stG::-webkit-scrollbar,#app .pgrid::-webkit-scrollbar,#app #stories .g3::-webkit-scrollbar{display:none}
+#app .frame>.g3>*,#app .stG>*,#app .stS>*,#app .pgrid>*,#app #stories .g3>*{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+#app .stG [data-rv],#app #stories .g3 [data-rv],#app #stories .g3>[data-rv]{opacity:1 !important;transform:none !important}
+/* home: top stories */
+#app .frame:has(>.g3){width:auto !important;align-self:stretch;margin:12px -20px 0 !important;padding:16px 0 !important;border-radius:0 !important;box-shadow:0 8px 0 #C8175D !important}
+#app .frame>.g3{padding:0 20px;scroll-padding:0 20px}
+#app .st .stT{padding:22px 22px 20px !important}
+#app .st .stQ{font-size:23px !important;letter-spacing:-.6px !important}
+#app .st [data-picture-slot]{height:180px !important}
+/* home: what it's like to show up; community: stories */
+#app .stS{display:contents !important}
+#app .stG,#app #stories .g3{margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
+#app .stG>a:first-child .ph,#app .stG>a:first-child [data-picture-slot]{min-height:200px !important}
+#app .stF{font-size:25px !important;letter-spacing:-.7px !important}
+#app .stG>a:first-child>span:last-child{padding:22px !important;gap:12px !important;flex:0 0 auto}
+#app .stG>a:first-child .rot{display:none !important}
+#app .stS>a{min-height:340px}
+#app #stories .g3>*{justify-content:space-between}
+/* find a programme */
+#app .room{padding:28px 0 24px !important;border-radius:28px !important;gap:20px !important}
+#app .roomHd{padding:0 20px;gap:12px !important}
+#app .pgrid{padding:4px 20px 20px;scroll-padding:0 20px}
+#app .pgrid>.card{padding:22px !important;min-height:0 !important}
+#app .pgrid>.card:only-child{flex-basis:100%}
+#app .moreBtn{display:none !important}
+/* pillars */
+#app .pil .pilImg{height:150px !important;padding:16px !important}
+#app .pil>span:last-child{padding:22px !important}
+/* year in review: the open pillar is tall, the others are slim bars */
+#app .panels{gap:10px !important}
+#app .panels>.pan{flex:0 0 auto !important;min-height:0 !important;height:84px;transition:height .35s ease !important}
+#app .panels>.pan:not(:has([style*="writing-mode"])){height:240px}
+#app .panels .pan [style*="writing-mode"]{bottom:30px !important}
+#app .goalT{transform:translateX(-26px)}
+/* smaller drawings */
+#app .artP{max-width:210px !important}
+#app .artC{max-width:150px !important}
+#app .artA{height:220px !important}
+#app .lgart{max-width:220px !important}
+/* activity log: one block per entry instead of a wide table */
+#app .logT{min-width:0 !important}
+#app .logT thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app .logT tbody,#app .logT tr,#app .logT td{display:block}
+#app .logT tr{padding:14px 0}
+#app .logT td{display:flex;justify-content:space-between;gap:16px;padding:4px 0 !important;text-align:right !important;white-space:normal !important}
+#app .logT td::before{color:#525252;content:"Date"}
+#app .logT td:nth-child(2)::before{content:"Activity"}
+#app .logT td:nth-child(3)::before{content:"Hours each"}
+#app .logT td:nth-child(4)::before{content:"Volunteers"}
+#app .logT td:nth-child(5)::before{content:"People reached"}
+#app .logT td:nth-child(6)::before{content:"Photos"}
+/* story page */
+#app main>article{padding:28px 20px 64px !important;gap:28px !important}
+#app main>article h1{font-size:34px !important;letter-spacing:-1.2px !important}
+#app main>article>.ph,#app main>article>.ph>[data-picture-slot]{border-radius:24px !important}
+#app main>article>.ph>[data-picture-slot]{height:240px !important}
+#app .syG>div:first-child{font-size:17px !important;gap:18px !important}
+#app .syG aside{padding:24px !important}
+}
 </style>
 <style id="d4g-page"></style>
 </head>
@@ -49,7 +121,7 @@ img{max-width:100%}
 <script>
 {
   const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'about', 'admin', 'login', 'profile', 'story'];
-  const VER = '20261230-8'; // change with every release so browsers load the new pages
+  const VER = '20261230-9'; // change with every release so browsers load the new pages
   const REG = {};
   const app = document.getElementById('app'), pageCss = document.getElementById('d4g-page'), loader = document.getElementById('d4g-load');
   let cur = null, curSub = '', comp = null, tpl = null, want = null, pending = false;
@@ -116,10 +188,18 @@ img{max-width:100%}
       return;
     }
     if (tag === 'sc-if') { if (look((node.getAttribute('value') || '').replace(/[{}\s]/g, ''), sc)) node.childNodes.forEach(c => build(c, sc, out)); return; }
+    // a repeated table row: <tr sc-list="{{rows}}" sc-as="r">, because browsers throw an <sc-for> out of a table
+    if (node.hasAttribute('sc-list') && !sc.rep) {
+      const list = look(node.getAttribute('sc-list').replace(/[{}\s]/g, ''), sc), as = node.getAttribute('sc-as') || 'item';
+      if (list && list.forEach) list.forEach(item => { const s = sc.concat([{ [as]: item }]); s.rep = true; build(node, s, out); });
+      return;
+    }
+    if (sc.rep) sc = sc.slice();
     const el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(tag);
     const a = {}, h = {};
     for (const at of node.attributes) {
-      const n = at.name, raw = at.value, w = raw.match(WHOLE);
+      const n = at.name; if (n === 'sc-list' || n === 'sc-as') continue;
+      const raw = at.value, w = raw.match(WHOLE);
       if (w) {
         const v = look(w[1], sc);
         if (n.slice(0, 2) === 'on') { if (typeof v === 'function') h[n] = n === 'onsubmit' ? (e => { e.preventDefault(); v(e); }) : v; continue; }
