@@ -18,7 +18,7 @@ html,body{margin:0;background:#FFFFFF;color:#1A1A1A;font-family:Inter,system-ui,
 *{box-sizing:border-box}
 body{overflow-x:clip}
 img{max-width:100%}
-/* Logo motion. Building blocks: first visit and the About heading. Wave: loading. */
+/* Logo motion. Building blocks: opening the site and the About heading. Wave: loading. */
 .d4g-build,.d4g-wave{display:block;overflow:visible}
 .d4g-pc{transform-box:fill-box;transform-origin:center}
 .d4g-build .d4g-pc{animation:d4g-drop .64s var(--d) both}
@@ -35,6 +35,7 @@ img{max-width:100%}
 #d4g-intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;z-index:60;overflow:hidden;transition:opacity .35s}
 #d4g-intro svg{width:min(64vw,780px)}
 #d4g-intro.off{opacity:0;pointer-events:none}
+.d4g-still #app .d4g-pc,.d4g-still #app .d4g-lt{animation:none}
 /* entrances wait until the page is uncovered */
 .d4g-hold #app *,.d4g-hold #app *::before,.d4g-hold #app *::after{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){.d4g-pc,.d4g-lt,.d4g-settle{animation:none !important}}
@@ -47,11 +48,11 @@ img{max-width:100%}
 <div id="app"></div>
 <script>
 {
-  const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'about', 'admin', 'login', 'profile'];
-  const VER = '20261230-6'; // change with every release so browsers load the new pages
+  const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'about', 'admin', 'login', 'profile', 'story'];
+  const VER = '20261230-7'; // change with every release so browsers load the new pages
   const REG = {};
   const app = document.getElementById('app'), pageCss = document.getElementById('d4g-page'), loader = document.getElementById('d4g-load');
-  let cur = null, comp = null, tpl = null, want = null, pending = false;
+  let cur = null, curSub = '', comp = null, tpl = null, want = null, pending = false;
   let signedIn = false;
   try { signedIn = localStorage.getItem('d4g-auth') === '1'; } catch (e) {}
   const authClass = () => document.documentElement.classList.toggle('d4g-out', !signedIn);
@@ -75,21 +76,17 @@ img{max-width:100%}
     Array.from(app.querySelectorAll('img')).filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight)
       .map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); }))))]);
 
-  // First visit: the logo builds itself once. A click or any key skips it.
-  // Someone who lands on About sees the same animation in the heading instead.
+  // Opening: the logo builds itself every time the site is opened or refreshed, whichever page comes first.
+  // Not between pages; that is the loading mark. A click or any key skips it. Off for people who ask for reduced motion.
   let intro = Promise.resolve();
-  try {
-    if (!localStorage.getItem('d4g-intro')) {
-      localStorage.setItem('d4g-intro', '1');
-      if (!calm && location.hash !== '#about') intro = new Promise(done => {
-        const box = document.createElement('div'); box.id = 'd4g-intro'; box.setAttribute('aria-hidden', 'true');
-        box.appendChild(document.getElementById('d4g-intro-t').content.cloneNode(true)); document.body.appendChild(box);
-        const end = () => { clearTimeout(t); box.removeEventListener('pointerdown', end); document.removeEventListener('keydown', end); done(); box.classList.add('off'); setTimeout(() => box.remove(), 400); };
-        const t = setTimeout(end, INTRO);
-        box.addEventListener('pointerdown', end); document.addEventListener('keydown', end);
-      });
-    }
-  } catch (e) {}
+  if (!calm) intro = new Promise(done => {
+    const box = document.createElement('div'); box.id = 'd4g-intro'; box.setAttribute('aria-hidden', 'true');
+    box.appendChild(document.getElementById('d4g-intro-t').content.cloneNode(true)); document.body.appendChild(box);
+    document.body.classList.add('d4g-still'); // the About heading does not repeat it straight after
+    const end = () => { clearTimeout(t); box.removeEventListener('pointerdown', end); document.removeEventListener('keydown', end); done(); box.classList.add('off'); setTimeout(() => box.remove(), 400); };
+    const t = setTimeout(end, INTRO);
+    box.addEventListener('pointerdown', end); document.addEventListener('keydown', end);
+  });
 
   class DCLogic {
     constructor(props) { this.props = props || {}; this.state = {}; }
@@ -176,8 +173,9 @@ img{max-width:100%}
   const mount = route => {
     const p = REG[route]; if (!p || want !== route) return;
     if (comp && comp.componentWillUnmount) { try { comp.componentWillUnmount(); } catch (e) {} }
+    if (mount.warm) document.body.classList.remove('d4g-still');
     comp = null; app.textContent = ''; document.documentElement.className = ''; authClass();
-    pageCss.textContent = p.meta.css; document.title = p.meta.title;
+    pageCss.textContent = p.meta.css; // the browser title stays "Digital4Good" on every page
     tpl = document.createElement('template'); tpl.innerHTML = p.meta.html;
     const C = p.factory(DCLogic);
     comp = new C({}); comp.__r = schedule(comp);
@@ -203,8 +201,11 @@ img{max-width:100%}
 
   const go = () => {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h && ROUTES.indexOf(h) < 0) { const el = document.getElementById(h); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
-    const r = ROUTES.indexOf(h) >= 0 ? h : 'home';
+    const base = h.split('/')[0]; // #story/arjun opens the story page on that story
+    if (h && ROUTES.indexOf(base) < 0) { const el = document.getElementById(h); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
+    const r = ROUTES.indexOf(base) >= 0 ? base : 'home', sub = h.split('/')[1] || '';
+    if (r === cur && sub !== curSub) cur = null;
+    curSub = sub;
     if (r === cur) { if (want !== r) { want = r; uncover(); } window.scrollTo(0, 0); return; }
     want = r;
     if (REG[r]) mount(r); else { cover(); fetchPage(r); }

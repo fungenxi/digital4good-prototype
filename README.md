@@ -6,7 +6,7 @@ A clickable prototype of the refreshed Digital4Good portal, GovTech's CSR volunt
 
 ## What's in it
 
-Home, Find a programme, a programme page, Impact, Community, About, Log in, Profile and Admin. Go straight to a page by adding `#programmes`, `#impact`, `#community`, `#about`, `#login`, `#profile` or `#admin` to the address.
+Home, Find a programme, a programme page, Impact, Community, a story page, About, Log in, Profile and Admin. Go straight to a page by adding `#programmes`, `#impact`, `#community`, `#about`, `#login`, `#profile` or `#admin` to the address. Stories open at `#story/wei-ling` and so on.
 
 ## Good to know
 
