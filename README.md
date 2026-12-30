@@ -6,7 +6,7 @@ A clickable prototype of the refreshed Digital4Good portal, GovTech's CSR volunt
 
 ## What's in it
 
-Home, Find a programme, a programme page, Impact, Community, Giving, About, Log in, Profile and Admin. Go straight to a page by adding `#programmes`, `#impact`, `#community`, `#giving`, `#about`, `#login`, `#profile` or `#admin` to the address.
+Home, Find a programme, a programme page, Impact, Community, About, Log in, Profile and Admin. Go straight to a page by adding `#programmes`, `#impact`, `#community`, `#about`, `#login`, `#profile` or `#admin` to the address.
 
 ## Good to know
 
