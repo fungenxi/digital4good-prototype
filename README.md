@@ -13,6 +13,7 @@ Home, Find a programme, a programme page, Impact, Community, a story page, About
 - Names, figures and programmes are sample data. Nothing you do is saved or sent anywhere; reload to start again.
 - "Log in with TechPass" is simulated. It remembers you're logged in only in your own browser.
 - Tinted boxes with a label mark where real photos will go.
+- The Official Government Banner and the footer follow the Singapore Government Design System (`@govtechsg/sgds-web-component` 3.34.0, MIT licence).
 - Illustrations are from Build Your Own Singaporean by Open Government Products.
 
 ## Files

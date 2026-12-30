@@ -27,7 +27,7 @@ img{max-width:100%}
 .d4g-settle{animation:d4g-settle .62s cubic-bezier(.65,0,.35,1) 1.58s both}
 @keyframes d4g-drop{0%{opacity:0;transform:translateY(-100px);animation-timing-function:cubic-bezier(.55,0,.9,.5)}8%{opacity:1}50%{opacity:1;transform:scale(1.06,.9);animation-timing-function:ease-out}68%{transform:translateY(-8px) scale(.98,1.04);animation-timing-function:ease-in}87%{transform:scale(1.02,.97);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
 @keyframes d4g-rise{from{transform:translateY(105px)}to{transform:none}}
-@keyframes d4g-settle{from{transform:translate(241.0px,44.4px) scale(2.7)}to{transform:translate(0px,0px) scale(1)}}
+@keyframes d4g-settle{from{transform:translate(243.5px,44.4px) scale(2.7)}to{transform:translate(0px,0px) scale(1)}}
 @keyframes d4g-wave{0%{transform:none;animation-timing-function:cubic-bezier(.16,1,.3,1)}16%{transform:translate(var(--x),var(--y)) scale(1.06);animation-timing-function:cubic-bezier(.65,0,.35,1)}38%,100%{transform:none}}
 #d4g-load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FDFDFE;z-index:50;transition:opacity .2s}
 #d4g-load[hidden]{display:none}
@@ -39,37 +39,120 @@ img{max-width:100%}
 /* entrances wait until the page is uncovered */
 .d4g-hold #app *,.d4g-hold #app *::before,.d4g-hold #app *::after{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){.d4g-pc,.d4g-lt,.d4g-settle{animation:none !important}}
+/* ---------- Official Government Banner and footer: Singapore Government Design System, @govtechsg/sgds-web-component 3.34.0 (MIT) ---------- */
+.sgds-masthead b{font-weight:bolder}
+.sgds-masthead [role=button]{cursor:pointer}
+.sgds-masthead a{color:#0049dc;text-decoration:none!important}
+.sgds-masthead a:hover{color:#0022b9}
+.sgds-masthead{font-family:Inter,system-ui,sans-serif;font-size:.875rem;line-height:1.25rem}
+.sgds-masthead .banner{background-color:#f7f7f7}
+.sgds-masthead .container{margin-left:auto;margin-right:auto;max-width:var(--sgds-header-max-width,1440px);padding:.25rem var(--sgds-header-mobile-padding-x,1.25rem);width:100%}
+.sgds-masthead .sg-crest{flex-shrink:0;height:20px;width:20px}
+.sgds-masthead .sg-crest path{fill:#db0000}
+.sgds-masthead .masthead-layout{display:flex;gap:.25rem}
+.sgds-masthead .masthead-text-layout{align-items:center;display:flex;flex-wrap:wrap;gap:0 .75rem}
+.sgds-masthead .sgds-masthead-identify-icon{align-self:center;display:block;height:20px;transform:rotate(180deg);transition:transform .3s ease-in-out 0s;user-select:none;width:20px}
+.sgds-masthead .sgds-masthead-identify-icon.show{transform:rotate(0deg)}
+.sgds-masthead .sgds-masthead-button{align-items:center;color:#0269d0;cursor:pointer;display:flex;gap:4px}
+.sgds-masthead .sgds-masthead-button:hover{color:#0151a0}
+.sgds-masthead .panel{background-color:#f7f7f7}
+.sgds-masthead .sgds-masthead-content{display:grid;grid-template-rows:0fr;opacity:0;overflow:hidden;padding-bottom:0;padding-top:0;transition:grid-template-rows .3s cubic-bezier(.25,0,.25,1),opacity .3s cubic-bezier(.25,0,.25,1),padding .3s cubic-bezier(.25,0,.25,1)}
+.sgds-masthead .sgds-masthead-content.show{grid-template-rows:1fr;opacity:1;padding-bottom:1rem;padding-top:1rem}
+.sgds-masthead .sgds-masthead-content>.content-grid{min-height:0}
+.sgds-masthead .content-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.sgds-masthead .icon{margin-top:-.1em}
+.sgds-masthead .wrapper{display:flex;gap:.5rem}
+.sgds-masthead .content{display:flex;flex-direction:column;gap:.25rem}
+.sgds-masthead .content .title{font-weight:600}
+.sgds-masthead .content article{color:#525252}
+.sgds-masthead .banner-icon,.sgds-masthead .banner-icon-inline{height:20px;width:20px}
+.sgds-masthead .banner-icon path,.sgds-masthead .banner-icon-inline path{fill:#1a1a1a}
+.sgds-masthead a.trusted-websites-link{color:#0269d0;text-decoration:underline;width:fit-content}
+.sgds-masthead a.trusted-websites-link:hover{color:#0151a0}
+.sgds-masthead .sgds-masthead-button:focus-visible,.sgds-masthead a.trusted-websites-link:focus-visible{outline:2px solid #60aaf4}
+@media screen and (min-width:768px){.sgds-masthead .content-grid{gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+}@media screen and (min-width:1024px){.sgds-masthead .container{padding:.25rem var(--sgds-header-padding-x,2rem)}
+}.sgds-masthead{--sgds-header-max-width:1240px} /* the component's own setting, so the banner lines up with this site's header */
+@media screen and (min-width:761px){.sgds-masthead{--sgds-header-mobile-padding-x:2rem}}
+.sgds-masthead .sgds-masthead-content:not(.show){padding-top:0;padding-bottom:0} /* SGDS 3.34.0 leaves 8px here from 1024px up */
+@media (prefers-reduced-motion:reduce){.sgds-masthead *{transition:none !important}}
+.sgds-masthead a[target=_blank]:after{background-color:currentColor;content:"";display:inline-block;height:1.46em;height:1lh;margin-inline-start:.25rem;-webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Cpath fill='%230e0e0e' fill-rule='evenodd' d='M9.774 4.4H9.8a.6.6 0 1 1 0 1.2c-.85 0-1.451 0-1.922.039-.463.038-.745.11-.968.223A2.4 2.4 0 0 0 5.861 6.91c-.113.223-.184.505-.222.968-.039.47-.04 1.072-.04 1.922v4.4c0 .85.001 1.451.04 1.922.038.463.11.745.222.968a2.4 2.4 0 0 0 1.05 1.048c.222.114.504.185.967.223.47.038 1.072.039 1.922.039h4.4c.85 0 1.451 0 1.921-.039.464-.038.746-.11.969-.223a2.4 2.4 0 0 0 1.048-1.048c.113-.223.185-.505.223-.968.038-.47.039-1.072.039-1.922a.6.6 0 1 1 1.2 0v.026c0 .818 0 1.468-.043 1.993-.044.538-.136.996-.35 1.415a3.6 3.6 0 0 1-1.573 1.574c-.42.213-.878.305-1.415.35-.525.042-1.175.042-1.993.042H9.774c-.818 0-1.469 0-1.993-.043-.538-.044-.996-.136-1.415-.35a3.6 3.6 0 0 1-1.574-1.573c-.213-.42-.305-.877-.35-1.415-.042-.525-.042-1.175-.042-1.993V9.774c0-.818 0-1.468.043-1.993.044-.538.136-.996.35-1.415a3.6 3.6 0 0 1 1.573-1.574c.42-.213.877-.305 1.415-.35C8.305 4.4 8.956 4.4 9.774 4.4M12.4 5a.6.6 0 0 1 .6-.6h6a.6.6 0 0 1 .6.6v6a.6.6 0 1 1-1.2 0V6.449l-5.976 5.975a.6.6 0 0 1-.848-.848L17.55 5.6H13a.6.6 0 0 1-.6-.6' clip-rule='evenodd'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Cpath fill='%230e0e0e' fill-rule='evenodd' d='M9.774 4.4H9.8a.6.6 0 1 1 0 1.2c-.85 0-1.451 0-1.922.039-.463.038-.745.11-.968.223A2.4 2.4 0 0 0 5.861 6.91c-.113.223-.184.505-.222.968-.039.47-.04 1.072-.04 1.922v4.4c0 .85.001 1.451.04 1.922.038.463.11.745.222.968a2.4 2.4 0 0 0 1.05 1.048c.222.114.504.185.967.223.47.038 1.072.039 1.922.039h4.4c.85 0 1.451 0 1.921-.039.464-.038.746-.11.969-.223a2.4 2.4 0 0 0 1.048-1.048c.113-.223.185-.505.223-.968.038-.47.039-1.072.039-1.922a.6.6 0 1 1 1.2 0v.026c0 .818 0 1.468-.043 1.993-.044.538-.136.996-.35 1.415a3.6 3.6 0 0 1-1.573 1.574c-.42.213-.878.305-1.415.35-.525.042-1.175.042-1.993.042H9.774c-.818 0-1.469 0-1.993-.043-.538-.044-.996-.136-1.415-.35a3.6 3.6 0 0 1-1.574-1.573c-.213-.42-.305-.877-.35-1.415-.042-.525-.042-1.175-.042-1.993V9.774c0-.818 0-1.468.043-1.993.044-.538.136-.996.35-1.415a3.6 3.6 0 0 1 1.573-1.574c.42-.213.877-.305 1.415-.35C8.305 4.4 8.956 4.4 9.774 4.4M12.4 5a.6.6 0 0 1 .6-.6h6a.6.6 0 0 1 .6.6v6a.6.6 0 1 1-1.2 0V6.449l-5.976 5.975a.6.6 0 0 1-.848-.848L17.55 5.6H13a.6.6 0 0 1-.6-.6' clip-rule='evenodd'/%3E%3C/svg%3E");-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;position:relative;top:calc(.36em - .25lh);vertical-align:top;width:1.46em;width:1lh}
+.sgds-masthead svg{vertical-align:middle}
+.sgds-footer li a[target=_blank]:after{content:"";flex:0 0 auto;width:20px;height:20px;background-color:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;margin-inline-start:0;-webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath fill='%230e0e0e' fill-rule='evenodd' d='M8.145 3.667h.021a.5.5 0 1 1 0 1c-.708 0-1.209 0-1.6.032-.387.032-.622.091-.807.186a2 2 0 0 0-.875.874c-.094.185-.154.42-.185.806-.032.392-.032.893-.032 1.602v3.666c0 .709 0 1.21.032 1.602.031.386.091.621.185.806a2 2 0 0 0 .875.874c.185.095.42.154.806.186.392.032.893.032 1.601.032h3.667c.708 0 1.21 0 1.601-.032.386-.032.622-.091.807-.186a2 2 0 0 0 .874-.874c.095-.185.154-.42.186-.806.032-.392.032-.893.032-1.602a.5.5 0 1 1 1 0v.022c0 .682 0 1.224-.036 1.661-.036.448-.113.83-.29 1.18a3 3 0 0 1-1.312 1.31c-.35.178-.731.255-1.18.292-.436.035-.978.035-1.66.035h-3.71c-.682 0-1.224 0-1.661-.035-.448-.037-.83-.113-1.18-.292a3 3 0 0 1-1.31-1.31c-.179-.35-.255-.732-.292-1.18-.035-.437-.035-.98-.035-1.66V8.144c0-.682 0-1.224.035-1.661.037-.448.113-.83.291-1.18a3 3 0 0 1 1.312-1.31c.35-.178.731-.255 1.179-.292.437-.035.98-.035 1.66-.035m2.188.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-1 0V5.374l-4.98 4.98a.5.5 0 0 1-.707-.708l4.98-4.98h-3.793a.5.5 0 0 1-.5-.5' clip-rule='evenodd'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath fill='%230e0e0e' fill-rule='evenodd' d='M8.145 3.667h.021a.5.5 0 1 1 0 1c-.708 0-1.209 0-1.6.032-.387.032-.622.091-.807.186a2 2 0 0 0-.875.874c-.094.185-.154.42-.185.806-.032.392-.032.893-.032 1.602v3.666c0 .709 0 1.21.032 1.602.031.386.091.621.185.806a2 2 0 0 0 .875.874c.185.095.42.154.806.186.392.032.893.032 1.601.032h3.667c.708 0 1.21 0 1.601-.032.386-.032.622-.091.807-.186a2 2 0 0 0 .874-.874c.095-.185.154-.42.186-.806.032-.392.032-.893.032-1.602a.5.5 0 1 1 1 0v.022c0 .682 0 1.224-.036 1.661-.036.448-.113.83-.29 1.18a3 3 0 0 1-1.312 1.31c-.35.178-.731.255-1.18.292-.436.035-.978.035-1.66.035h-3.71c-.682 0-1.224 0-1.661-.035-.448-.037-.83-.113-1.18-.292a3 3 0 0 1-1.31-1.31c-.179-.35-.255-.732-.292-1.18-.035-.437-.035-.98-.035-1.66V8.144c0-.682 0-1.224.035-1.661.037-.448.113-.83.291-1.18a3 3 0 0 1 1.312-1.31c.35-.178.731-.255 1.179-.292.437-.035.98-.035 1.66-.035m2.188.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-1 0V5.374l-4.98 4.98a.5.5 0 0 1-.707-.708l4.98-4.98h-3.793a.5.5 0 0 1-.5-.5' clip-rule='evenodd'/%3E%3C/svg%3E")}
+.sgds-footer{background-color:#0e0e0e;color:#f3f3f3;font-family:Inter,system-ui,sans-serif}
+.sgds-footer .sgds-container{width:100%;margin-left:auto;margin-right:auto;max-width:calc(100% - 40px)}
+.sgds-footer .footer-top{border-bottom:1px solid #868686;display:flex;flex-direction:column;padding:2rem 0 1.5rem}
+.sgds-footer .footer-header{display:flex;flex-direction:column;gap:.5rem}
+.sgds-footer .footer-title{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.4px;line-height:28px}
+.sgds-footer .footer-description{margin:0;font-size:1rem;line-height:1.5rem}
+.sgds-footer .footer-bottom{display:flex;flex-direction:column;gap:1rem;padding:2rem 0}
+.sgds-footer .footer-mandatory-links{display:flex;flex-direction:column;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+.sgds-footer ul{display:flex;flex-direction:column;flex-wrap:wrap;gap:.75rem;margin:0;padding:0;list-style:none}
+.sgds-footer li{display:flex;align-items:center;min-height:24px}
+.sgds-footer li a{display:flex;align-items:center;gap:.25rem;color:#f3f3f3;font-size:.875rem;line-height:20px;text-decoration:underline solid transparent;text-underline-offset:0;transition:text-underline-offset .2s,text-decoration-color .2s}
+.sgds-footer li a:hover{text-decoration-color:#f3f3f3;text-underline-offset:2.8px}
+.sgds-footer li a:focus-visible{outline:2px solid #60aaf4;outline-offset:-2px}
+.sgds-footer .footer-copyrights{font-size:.875rem;line-height:20px}
+@media (min-width:761px){.sgds-footer .sgds-container{max-width:calc(100% - 64px)}}
+@media (min-width:768px){.sgds-footer ul{flex-direction:row;gap:.75rem 1.5rem}}
+@media (min-width:1024px){.sgds-footer .footer-top{padding:3rem 0 2rem}.sgds-footer .footer-title{font-size:1.375rem;line-height:32px}.sgds-footer ul{gap:1.5rem}}
+@media (min-width:1240px){.sgds-footer .sgds-container{max-width:1176px}} /* lines up with this site's pages; SGDS default is 1168px */
+@media (min-width:1280px){.sgds-footer .footer-mandatory-links{flex-direction:row}}
+@media (min-width:1440px){.sgds-footer .footer-title{font-size:1.5rem}}
+#app{overflow-x:clip} /* a tilting card is a little wider than the screen */
+@media (min-width:600px){#app .pan:has(>button[aria-expanded="false"])>[data-picture-slot]{color:transparent !important}} /* no photo label behind the sideways title of a closed panel */
 #app .ph{overflow:hidden}
+.mnHd{display:none}
+/* ---------- Menu: slides up from the bottom wherever the menu button shows ---------- */
+@media (max-width:960px){
+#app header:has(.menuBtn){position:relative;z-index:70}
+#app header:has(.menuBtn)::after{content:"";position:fixed;inset:0;background:rgba(26,26,26,.5);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+#app header:has([aria-expanded="true"].menuBtn)::after{opacity:1;visibility:visible;transition:opacity .3s ease}
+#app .mnav{display:flex !important;position:fixed;z-index:1;left:0;right:0;bottom:0;max-width:560px;max-height:88svh;margin:0 auto;padding:8px 24px calc(24px + env(safe-area-inset-bottom)) !important;overflow-y:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;background:#FFFFFF;box-shadow:0 -16px 50px rgba(26,26,26,.18);transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .34s cubic-bezier(.4,0,.8,.4),visibility 0s .34s}
+#app header:has([aria-expanded="true"].menuBtn) .mnav{transform:translateY(var(--drag,0px));visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#app .mnav.drag{transition:none !important}
+#app .mnav::before{content:"";flex:0 0 auto;align-self:center;width:40px;height:5px;border-radius:9px;background:#DADADA}
+#app .mnHd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px;font-size:15px;color:#525252}
+#app .mnX{width:44px;height:44px;margin-right:-8px;border:0;border-radius:999px;background:#F5F5F5;color:#1A1A1A;display:inline-flex;align-items:center;justify-content:center}
+#app .mnav a{min-height:60px;font-size:24px;letter-spacing:-.5px;border-bottom:1px solid #F0F0F0;opacity:0;transform:translateY(18px);transition:opacity .2s,transform .2s}
+#app header:has([aria-expanded="true"].menuBtn) .mnav a{opacity:1;transform:none;transition:opacity .35s ease calc(.1s + var(--k,0) * 40ms),transform .5s cubic-bezier(.22,1,.36,1) calc(.1s + var(--k,0) * 40ms)}
+#app .mnav a:nth-of-type(2){--k:1}#app .mnav a:nth-of-type(3){--k:2}#app .mnav a:nth-of-type(4){--k:3}#app .mnav a:nth-of-type(n+5){--k:4}
+#app .mnav a.auth-out{justify-content:center;min-height:56px;margin-top:20px;border:0;border-radius:999px;background:#1A1A1A;color:#FFFFFF;font-size:17px;font-weight:500;letter-spacing:0}
+}
+@media (max-width:960px) and (prefers-reduced-motion:reduce){#app .mnav,#app .mnav a,#app header::after{transition:none !important}}
 /* ---------- Phones (up to 599px). Shared by every page; tablet and desktop are untouched. ---------- */
 @media (hover:none){#app .hvOnly{display:none}}
 @media (max-width:599px){
 #d4g-intro svg{width:80vw}
-#app [style*="padding: 6px 32px"]{padding:6px 20px !important;font-size:11px !important}
 #app .nav,#app header:not(article header)>*{padding-left:20px !important;padding-right:20px !important}
 #app header:not(article header) a{white-space:nowrap;font-size:14px}
 #app div:has(>.fbar){padding-left:20px !important;padding-right:20px !important}#app section:has(.fbar){padding-left:0 !important;padding-right:0 !important}
-#app footer>div{padding:32px 20px !important}
 #app input,#app select,#app textarea{font-size:16px !important} /* stops iPhones zooming in on tap */
-/* swipe rows: the next card always shows at the edge */
-#app .frame>.g3,#app .stG,#app .pgrid,#app #stories .g3[style*="display: grid"]{display:flex !important;align-items:stretch;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-#app .frame>.g3::-webkit-scrollbar,#app .stG::-webkit-scrollbar,#app .pgrid::-webkit-scrollbar,#app #stories .g3::-webkit-scrollbar{display:none}
-#app .frame>.g3>*,#app .stG>*,#app .stS>*,#app .pgrid>*,#app #stories .g3>*{flex:0 0 82%;min-width:0;scroll-snap-align:start}
-#app .stG [data-rv],#app #stories .g3 [data-rv],#app #stories .g3>[data-rv]{opacity:1 !important;transform:none !important}
-/* home: top stories */
-#app .frame:has(>.g3){width:auto !important;align-self:stretch;margin:12px -20px 0 !important;padding:16px 0 !important;border-radius:0 !important;box-shadow:0 8px 0 #C8175D !important}
-#app .frame>.g3{padding:0 20px;scroll-padding:0 20px}
-#app .st .stT{padding:22px 22px 20px !important}
-#app .st .stQ{font-size:23px !important;letter-spacing:-.6px !important}
-#app .st [data-picture-slot]{height:180px !important}
-/* home: what it's like to show up; community: stories */
+/* swipe row (Find a programme): the next card always shows at the edge */
+#app .pgrid{display:flex !important;align-items:stretch;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+#app .pgrid::-webkit-scrollbar{display:none}
+#app .pgrid>*{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+/* story stacks: each card sticks, the next one flips up over it, the one behind tips back. --n, --stk and --in come from stackFx() */
+#app .skg:not([style*="display: none"]){display:flex !important;flex-direction:column;gap:24px !important}
 #app .stS{display:contents !important}
-#app .stG,#app #stories .g3{margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
-#app .stG>a:first-child .ph,#app .stG>a:first-child [data-picture-slot]{min-height:200px !important}
-#app .stF{font-size:25px !important;letter-spacing:-.7px !important}
-#app .stG>a:first-child>span:last-child{padding:22px !important;gap:12px !important;flex:0 0 auto}
-#app .stG>a:first-child .rot{display:none !important}
-#app .stS>a{min-height:340px}
-#app #stories .g3>*{justify-content:space-between}
+#app .skc{position:sticky;top:var(--top,14px);display:flex !important;flex-direction:column;justify-content:space-between;min-height:min(500px,calc(100svh - 130px));border-radius:28px !important;transform-origin:50% 0;opacity:1 !important;transition:none !important;transform:perspective(1100px) rotateX(calc((1 - var(--in,1)) * 16deg - var(--stk,0) * 8deg)) scale(calc(1 - var(--stk,0) * .07)) !important;filter:brightness(calc(1 - var(--stk,0) * .13));box-shadow:0 -8px 30px rgba(26,26,26,.09)}
+#app .skc .ph{order:-1;flex:1 1 auto !important;display:flex;min-height:150px !important;margin:10px 10px 0;border-radius:20px !important}
+#app #stories>.g3 .skc .ph,#app #stories .g3 .skc .ph{margin:0}
+#app .skc .ph>[data-picture-slot]{flex:1 1 auto;height:auto !important;min-height:0 !important;aspect-ratio:auto !important}
+#app .stG .skc>span,#app .st .stT{flex:0 0 auto !important}
+/* home: top stories sit on the pink band */
+#app .frame:has(>.skg){width:auto !important;align-self:stretch;margin:12px -20px 0 !important;padding:24px 20px 32px !important;border-radius:0 !important;box-shadow:0 8px 0 #C8175D !important}
+#app .st .stT{padding:22px 22px 24px !important;gap:14px !important}
+#app .st .stQ,#app .stF,#app .stS .skc [style*="font-size: 20px"],#app .stS .skc [style*="font-size: 25px"]{font-size:26px !important;line-height:1.2 !important;letter-spacing:-.7px !important}
+#app .stN{display:flex;gap:28px;font-size:14px;color:#525252}
+#app .stN>span{display:flex;flex-direction:column;gap:4px}
+#app .stN b{font-weight:400;font-size:40px;line-height:1;letter-spacing:-1.4px;color:#1A1A1A;font-variant-numeric:tabular-nums}
+#app .stG>.skc>span:last-child,#app .stS .skc>.ph+span{padding:22px 22px 24px !important;gap:14px !important}
+/* headline and its two buttons */
+#app .heroH{font-size:min(11.6vw,64px) !important;line-height:1.14 !important;letter-spacing:-.045em !important}
+#app .ctas{flex-wrap:nowrap !important;width:100%;gap:10px !important}
+#app .ctas>.pill{flex:1 1 0;min-width:0;justify-content:center;min-height:52px !important;padding:0 6px !important;font-size:clamp(13px,3.9vw,16px) !important}
+#app .ctas .arw{display:none !important}
 /* find a programme */
 #app .room{padding:28px 0 24px !important;border-radius:28px !important;gap:20px !important}
 #app .roomHd{padding:0 20px;gap:12px !important}
@@ -80,6 +163,8 @@ img{max-width:100%}
 /* pillars */
 #app .pil .pilImg{height:150px !important;padding:16px !important}
 #app .pil>span:last-child{padding:22px !important}
+/* lines end cleanly */
+#app .lk{display:inline-block;text-wrap-style:balance}
 /* year in review: the open pillar is tall, the others are slim bars */
 #app .panels{gap:10px !important}
 #app .panels>.pan{flex:0 0 auto !important;min-height:0 !important;height:84px;transition:height .35s ease !important}
@@ -91,6 +176,38 @@ img{max-width:100%}
 #app .artC{max-width:150px !important}
 #app .artA{height:220px !important}
 #app .lgart{max-width:220px !important}
+/* story page */
+#app main>article{padding:28px 20px 64px !important;gap:28px !important}
+#app main>article h1{font-size:34px !important;letter-spacing:-1.2px !important}
+#app main>article>.ph,#app main>article>.ph>[data-picture-slot]{border-radius:24px !important}
+#app main>article>.ph>[data-picture-slot]{height:240px !important}
+#app .syG>div:first-child{font-size:17px !important;gap:18px !important}
+#app .syG aside{padding:24px !important}
+}
+/* ---------- Details, every width ---------- */
+#app .pill>svg,#app .pill>span[style*="border-radius: 999px"],#app svg[width="16"],#app svg[width="18"],#app svg[width="20"],#app button[aria-label="Close"],#app button[aria-label="Clear search"]{flex-shrink:0}
+#app .nav>a:first-child{flex:0 0 auto}
+#app .stretch,#app .skc .stQ,#app .stF,#app .stS .skc>span,#app #stories .skc span,#app .syG aside span,#app summary{text-wrap:balance !important}
+#app .heroH .gw{transform-origin:100% 80%} /* grows away from the comma */
+#app .mb:nth-child(n+10) .tip{left:auto;right:0;transform:none}
+#app .mb:nth-child(-n+2) .tip{left:0;transform:none}
+#app .mnHd{position:sticky;top:-8px;z-index:1;background:#FFFFFF}
+#app .toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);text-align:center;box-shadow:0 12px 40px rgba(26,26,26,.18)}
+#app [aria-modal="true"]:not(.mnav){overscroll-behavior:contain}
+#app main h1 svg{max-width:100%}
+#d4g-msg{position:fixed;z-index:90;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:14px 20px;border-radius:16px;background:#1A1A1A;color:#FFFFFF;font:400 15px/1.45 Inter,sans-serif;text-align:center}
+@media (hover:none){#app .card .go{display:none}}
+@media (prefers-reduced-motion:reduce){#app .skc{box-shadow:0 0 0 1px rgba(26,26,26,.08)}}
+@media (max-width:960px){
+#app .sess>span:first-child{width:72px !important;height:72px !important}
+#app .sess-act{flex-direction:row !important;justify-content:space-between !important;align-items:center !important;width:100%}
+}
+@media (max-width:820px){#app .mapw>span{transform:translate(-50%,-50%) scale(min(2.6,calc(1 / var(--mz,1)))) !important}#app .mapw>span:has(>span+span:not([style*="display: none"])){z-index:2}}
+@media (max-width:820px){#app .card>span:first-child{flex-direction:column-reverse !important;align-items:flex-start !important}}
+@media (min-width:600px) and (max-width:700px){#app .pil>span:last-child>span:first-child{font-size:19px !important}#app .pil>span:last-child>span:last-child{white-space:nowrap}}
+@media (max-width:760px){
+#app main>article{padding-left:20px !important;padding-right:20px !important}
+#app header:not(article header)>*{padding-left:20px !important;padding-right:20px !important}
 /* activity log: one block per entry instead of a wide table */
 #app .logT{min-width:0 !important}
 #app .logT thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -103,25 +220,54 @@ img{max-width:100%}
 #app .logT td:nth-child(4)::before{content:"Volunteers"}
 #app .logT td:nth-child(5)::before{content:"People reached"}
 #app .logT td:nth-child(6)::before{content:"Photos"}
-/* story page */
-#app main>article{padding:28px 20px 64px !important;gap:28px !important}
-#app main>article h1{font-size:34px !important;letter-spacing:-1.2px !important}
-#app main>article>.ph,#app main>article>.ph>[data-picture-slot]{border-radius:24px !important}
-#app main>article>.ph>[data-picture-slot]{height:240px !important}
-#app .syG>div:first-child{font-size:17px !important;gap:18px !important}
-#app .syG aside{padding:24px !important}
+}
+@media (max-height:500px){#app section:has(.fbar){position:static !important}}
+@media (max-width:599px){
+#app section:has(.fbar){position:static !important}
+#app .fbar,#app .fbar>span:has(.fdate){width:100%}
+#app .fbar>span:has(.fdate){display:flex !important}
+#app .fbar .fl{max-width:100%;min-width:0}#app .fsel{max-width:100%}
+#app .fbar .fl:has(.fdate){flex:1 1 0}
+#app .fdate{width:100%;min-width:0;padding:0 10px !important}
+#app .ptab{white-space:nowrap;padding:0 13px !important;font-size:14px !important}
+#app .lgDone{max-width:100%}#app .lgDone>span{flex-wrap:wrap;overflow-wrap:anywhere}#app .lgBusy{padding:0 20px !important}
+#app div:has(>label>#ad-partner){flex-direction:column}
+#app .cfbox div:has(>#cf-no)>.pill,#app [aria-labelledby="logT"]>div:last-child>.pill{flex:1 1 0;padding:0 10px !important}
+#app .rk>span:nth-child(2)>span{white-space:normal !important;line-height:1.25}
+#app .pan:not(:has([style*="writing-mode"]))>div:nth-child(2){background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.45) 45%,rgba(0,0,0,.72)) !important}
+#app .pan>div:nth-of-type(3){left:22px !important;right:22px !important}
+#app .stG .rot{display:none !important}
+#app .pcard{padding:22px !important}
+#app .kpi{padding:22px 18px !important}
+#app .hctl,#app .hctl>div{justify-content:center !important}
+#app .mcard h3,#app .mcard h3+span span{white-space:nowrap}
+}
+@media (max-width:374px){
+#app .nav{gap:8px !important}#app .nav>a:first-child img{height:21px !important}#app .nav>.auth-out{padding:0 14px !important}
+#app .panels>.pan:not(:has([style*="writing-mode"])){height:250px}
+#app .panels .pan [style*="gap: 40px"]{gap:16px !important;flex-wrap:nowrap !important}#app .panels .pan [style*="font-size: 52px"]{font-size:26px !important}#app .panels .pan [style*="font-size: 36px"]{font-size:22px !important}
+#app .panels .pan [style*="writing-mode"]{left:18px !important;font-size:15px !important}
+#app .st-nums{gap:6px !important}#app .st-nums>div{padding:16px 2px !important;min-width:0}#app .st-nums>div>span:first-child{font-size:21px !important}#app .st-nums>div>span:last-child{font-size:11px !important}
+#app .lb2>div{padding:22px 18px !important}#app .lb2 li{grid-template-columns:18px minmax(0,1fr) auto !important;gap:10px !important}#app .lb2 li>span:nth-child(2){font-size:15px !important}
+#app .syG aside{padding:20px 16px !important}#app .syG aside .pill{max-width:100%;padding-left:18px !important;gap:8px !important;font-size:15px !important}
+#app input::placeholder{font-size:13px}
+#app .pbars span{font-size:12px}
+#app .mcard h3+span>span:first-child{font-size:26px !important}
+#app .fbar>span:has(.fdate){flex-direction:column;align-items:stretch !important}#app .fbar .fl:has(.fdate){flex:0 0 auto}
 }
 </style>
 <style id="d4g-page"></style>
 </head>
 <body>
-<div id="d4g-load" role="status" aria-label="Loading"><svg class="d4g-wave" width="64" height="98" viewBox="0 -73.4 61.5 94.6" aria-hidden="true"><path class="d4g-pc" fill="#0269D0" style="--d: 0s; --x: -7px; --y: -6px" d="M0.14 -41.02L0.03 -40.57L0 -40.11L0.04 -39.65L0.15 -39.21L0.33 -38.78L0.57 -38.39L0.87 -38.05L1.23 -37.75L1.62 -37.51L2.05 -37.34L2.49 -37.24L2.95 -37.2L3.41 -37.24L3.86 -37.36L4.28 -37.53L4.67 -37.78L26.07 -57.39L26.34 -57.76L26.56 -58.16L26.71 -58.6L26.8 -59.21L26.76 -59.82L26.65 -60.26L26.47 -60.69L26.22 -61.08L25.81 -61.53L25.31 -61.88L24.74 -62.13L24.14 -62.25L23.68 -62.25L23.23 -62.19L20.8 -61.54L18.27 -60.64L15.79 -59.51L14.61 -58.87L13.11 -57.97L10.91 -56.42L9.15 -54.97L7.26 -53.12L5.75 -51.41L4.4 -49.62L2.97 -47.4L1.91 -45.43L0.97 -43.34Z"></path><path class="d4g-pc" fill="#00798A" style="--d: 0.09s; --x: -5px; --y: -1px" d="M37.2 -53.82L37.1 -54.59L36.94 -55.02L36.72 -55.42L36.44 -55.79L36.11 -56.11L35.45 -56.51L34.71 -56.72L34.25 -56.75L33.79 -56.71L33.06 -56.49L32.41 -56.08L4.82 -30.79L4.44 -30.32L4.22 -29.91L4.07 -29.48L3.98 -28.88L4 -28.42L4.13 -27.82L4.38 -27.27L4.64 -26.89L5.07 -26.46L5.58 -26.13L6.3 -25.88L6.91 -25.81L34.27 -25.81L34.73 -25.85L35.18 -25.95L35.6 -26.13L36.11 -26.46L36.55 -26.9L36.88 -27.41L37.1 -27.98L37.2 -28.59Z"></path><path class="d4g-pc" fill="#12805C" style="--d: 0.18s; --x: -8px; --y: 3px" d="M5.24 -20.58L4.49 -20.48L3.79 -20.2L3.18 -19.74L2.72 -19.14L2.42 -18.44L2.31 -17.69L2.4 -16.94L2.72 -16.15L3.67 -14.58L4.92 -12.78L6.06 -11.34L7.57 -9.68L9.15 -8.16L10.56 -6.98L12.33 -5.68L14.22 -4.48L15.43 -3.8L17 -3.03L18.27 -2.48L19.95 -1.86L21.62 -1.34L23.36 -0.91L24.72 -0.64L26.5 -0.39L28.69 -0.22L30.52 -0.19L32.72 -0.3L34.71 -0.54L35.3 -0.69L35.98 -1.06L36.44 -1.46L36.8 -1.96L37.1 -2.67L37.2 -3.43L37.2 -17.81L37.06 -18.56L36.73 -19.25L36.34 -19.72L35.74 -20.19L35.03 -20.48L34.27 -20.58Z"></path><path class="d4g-pc" fill="#C8175D" style="--d: 0.27s; --x: 5px; --y: 7px" d="M23.51 16.16L23.39 16.75L23.4 17.36L23.53 17.96L23.71 18.38L23.95 18.76L24.36 19.21L24.86 19.57L25.41 19.81L26.54 20.05L27.92 20.26L30.56 20.48L33.02 20.47L34.6 20.36L35.94 20.2L37.83 19.86L40.18 19.27L42.44 18.5L44.7 17.52L46.8 16.39L48.84 15.07L50.76 13.6L52.41 12.12L53.71 10.78L55.24 8.95L56.51 7.19L57.49 5.59L58.51 3.68L59.27 1.96L60.01 -0.07L60.53 -1.87L60.9 -3.49L61.24 -5.59L61.39 -7.24L61.46 -9.07L61.45 -17.99L61.36 -18.45L61.21 -18.88L60.9 -19.41L60.61 -19.76L60.13 -20.14L59.58 -20.42L59.14 -20.55L58.53 -20.62L45.17 -20.61L44.56 -20.52L44.13 -20.36L43.6 -20.06L43.25 -19.76L42.95 -19.41L42.71 -19.02L42.49 -18.45L42.41 -18L42.39 -9.16L42.28 -7.72L42.11 -6.83L41.88 -5.99L41.48 -4.94L41.08 -4.12L40.15 -2.7L39.15 -1.59L37.84 -0.51L36.57 0.26L35 0.91L33.55 1.27L32.15 1.42L30.27 1.35L29.5 1.45L29.06 1.61L28.65 1.83L28.06 2.34L27.7 2.84L27.46 3.41Z"></path><path class="d4g-pc" fill="#1A1A1A" style="--d: 0.36s; --x: 6px; --y: -6px" d="M61.43 -69.77L61.36 -70.38L61.17 -70.96L60.87 -71.49L60.57 -71.84L60.22 -72.14L59.69 -72.45L59.26 -72.6L58.65 -72.7L45.05 -72.68L44.31 -72.51L43.64 -72.14L43.29 -71.84L42.99 -71.49L42.62 -70.82L42.49 -70.38L42.43 -69.77L42.43 -28.59L42.57 -27.84L42.75 -27.41L42.99 -27.02L43.29 -26.67L43.64 -26.37L44.31 -26.01L44.75 -25.88L45.36 -25.81L58.81 -25.83L59.55 -26.01L60.22 -26.37L60.57 -26.67L60.87 -27.02L61.23 -27.69L61.39 -28.28L61.43 -28.74Z"></path></svg></div>
-<template id="d4g-intro-t"><svg class="d4g-build" viewBox="0 -73.4 646.8 94.6" aria-hidden="true"><defs><clipPath id="d4gIn"><rect x="66" y="-90" width="600" height="112"></rect></clipPath></defs><g clip-path="url(#d4gIn)"><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.020s" d="M107.1 0C129.3 0 142.7 -14 142.7 -36.5C142.7 -58.8 129.2 -72.8 107.6 -72.8H82.5V0ZM95.4 -11V-61.7H106.8C122.1 -61.7 129.6 -52.5 129.6 -36.5C129.6 -20.3 122.2 -11 106.4 -11Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.065s" d="M149.3 0H161.6V-51.6H149.3ZM155.4 -59.2C159.6 -59.2 162.8 -62.3 162.8 -66.3C162.8 -70.2 159.6 -73.2 155.4 -73.2C151.2 -73.2 148 -70.2 148 -66.3C148 -62.3 151.2 -59.2 155.4 -59.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.110s" d="M193.5 21.1C207.5 21.1 217.9 14.6 217.9 -1.3V-51.6H205.7V-43.9H205.6C202.2 -49.8 196.6 -52.6 189.9 -52.6C176.7 -52.6 167.7 -41.7 167.7 -26C167.7 -10.5 176.5 0.3 190 0.3C196.8 0.3 202.3 -2.4 205.6 -8.4H205.6V-0.6C205.6 7.3 201.2 11.6 193.5 11.6C187.7 11.6 183.5 9.2 182.3 4.8H170.2C171.6 14.8 179.9 21.1 193.5 21.1ZM192.9 -9.8C185.3 -9.8 180.2 -15.6 180.2 -26.2C180.2 -36.7 185.3 -42.5 192.9 -42.5C201 -42.5 206.2 -36.1 206.2 -26.2C206.2 -16.3 201 -9.8 192.9 -9.8Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.155s" d="M226.4 0H238.7V-51.6H226.4ZM232.5 -59.2C236.7 -59.2 239.9 -62.3 239.9 -66.3C239.9 -70.2 236.7 -73.2 232.5 -73.2C228.3 -73.2 225.2 -70.2 225.2 -66.3C225.2 -62.3 228.3 -59.2 232.5 -59.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.200s" d="M274.4 -51.6H263.9V-65.6H251.6V-51.6H242.6V-41.7H251.6V-13C251.6 -4.2 256.5 0 267 0H274.4V-9.9H269.2C265.2 -9.9 263.9 -11.1 263.9 -14.8V-41.7H274.4Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.245s" d="M295.5 0.8C303.9 0.8 308.3 -2.7 310.7 -7.3H310.9V0H323V-35.2C323 -45.9 315 -52.6 301.6 -52.6C288.1 -52.6 279.7 -45.8 279.2 -35.5H291C291.4 -39.9 295.4 -43 301.4 -43C307.3 -43 310.8 -39.9 310.8 -35.5V-35.1C310.8 -31.6 307.5 -31.4 298 -30.4C287.3 -29.2 277.7 -26.4 277.7 -14.6C277.7 -4.3 285.3 0.8 295.5 0.8ZM298.5 -8.3C293.2 -8.3 289.7 -10.7 289.7 -14.7C289.7 -19.4 294.2 -21.3 299.5 -22.1C304.6 -22.9 309.3 -23.7 310.8 -24.7V-19.1C310.8 -13.1 306.6 -8.3 298.5 -8.3Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.290s" d="M343.8 -72.8H331.5V0H343.8Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.335s" d="M349.6 -16.3H386.2V0H398.4V-16.3H408.5V-26.7H398.4V-72.8H382.6L349.6 -26.5ZM386.2 -26.7H362.6V-26.8L386.1 -59.9H386.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.380s" d="M446.5 1.2C464.9 1.2 478.3 -11.4 478.3 -29.1V-37.9H448.7V-27.7H465.6C465.5 -17.4 457.6 -10.4 446.8 -10.4C433.7 -10.4 425.4 -20.6 425.4 -36.3C425.4 -52.1 433.7 -62.4 446.7 -62.4C456 -62.4 462.9 -56.8 464.7 -48.6H477.8C475.7 -63.7 462.6 -73.9 446.4 -73.9C426.8 -73.9 412.4 -59.2 412.4 -36.3C412.4 -14.1 426.4 1.2 446.5 1.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.425s" d="M508.4 1.2C523.6 1.2 533.8 -9.7 533.8 -25.7C533.8 -41.7 523.6 -52.7 508.4 -52.7C493.2 -52.7 482.9 -41.7 482.9 -25.7C482.9 -9.7 493.2 1.2 508.4 1.2ZM508.4 -9.1C500.4 -9.1 495.4 -15.4 495.4 -25.7C495.4 -36.1 500.5 -42.4 508.4 -42.4C516.2 -42.4 521.3 -36 521.3 -25.7C521.3 -15.5 516.3 -9.1 508.4 -9.1Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.470s" d="M563 1.2C578.1 1.2 588.4 -9.7 588.4 -25.7C588.4 -41.7 578.1 -52.7 563 -52.7C547.8 -52.7 537.5 -41.7 537.5 -25.7C537.5 -9.7 547.8 1.2 563 1.2ZM563 -9.1C555 -9.1 550 -15.4 550 -25.7C550 -36.1 555.1 -42.4 563 -42.4C570.8 -42.4 575.9 -36 575.9 -25.7C575.9 -15.5 570.9 -9.1 563 -9.1Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.515s" d="M614.4 1C621.2 1 626.8 -1.9 630 -7.9H630.1V0H642.3V-72.8H629.9V-44.2H629.8C626.5 -49.9 621 -52.6 614.3 -52.6C601.1 -52.6 592.1 -41.7 592.1 -25.8C592.1 -9.8 600.9 1 614.4 1ZM617.3 -9.3C609.7 -9.3 604.6 -15.1 604.6 -25.8C604.6 -36.5 609.7 -42.4 617.3 -42.4C625.4 -42.4 630.6 -35.8 630.6 -25.8C630.6 -15.8 625.4 -9.3 617.3 -9.3Z"></path></g><g class="d4g-settle"><path class="d4g-pc" fill="#0269D0" style="--d: 0.68s" d="M0.14 -41.02L0.03 -40.57L0 -40.11L0.04 -39.65L0.15 -39.21L0.33 -38.78L0.57 -38.39L0.87 -38.05L1.23 -37.75L1.62 -37.51L2.05 -37.34L2.49 -37.24L2.95 -37.2L3.41 -37.24L3.86 -37.36L4.28 -37.53L4.67 -37.78L26.07 -57.39L26.34 -57.76L26.56 -58.16L26.71 -58.6L26.8 -59.21L26.76 -59.82L26.65 -60.26L26.47 -60.69L26.22 -61.08L25.81 -61.53L25.31 -61.88L24.74 -62.13L24.14 -62.25L23.68 -62.25L23.23 -62.19L20.8 -61.54L18.27 -60.64L15.79 -59.51L14.61 -58.87L13.11 -57.97L10.91 -56.42L9.15 -54.97L7.26 -53.12L5.75 -51.41L4.4 -49.62L2.97 -47.4L1.91 -45.43L0.97 -43.34Z"></path><path class="d4g-pc" fill="#12805C" style="--d: 0.24s" d="M5.24 -20.58L4.49 -20.48L3.79 -20.2L3.18 -19.74L2.72 -19.14L2.42 -18.44L2.31 -17.69L2.4 -16.94L2.72 -16.15L3.67 -14.58L4.92 -12.78L6.06 -11.34L7.57 -9.68L9.15 -8.16L10.56 -6.98L12.33 -5.68L14.22 -4.48L15.43 -3.8L17 -3.03L18.27 -2.48L19.95 -1.86L21.62 -1.34L23.36 -0.91L24.72 -0.64L26.5 -0.39L28.69 -0.22L30.52 -0.19L32.72 -0.3L34.71 -0.54L35.3 -0.69L35.98 -1.06L36.44 -1.46L36.8 -1.96L37.1 -2.67L37.2 -3.43L37.2 -17.81L37.06 -18.56L36.73 -19.25L36.34 -19.72L35.74 -20.19L35.03 -20.48L34.27 -20.58Z"></path><path class="d4g-pc" fill="#00798A" style="--d: 0.46s" d="M37.2 -53.82L37.1 -54.59L36.94 -55.02L36.72 -55.42L36.44 -55.79L36.11 -56.11L35.45 -56.51L34.71 -56.72L34.25 -56.75L33.79 -56.71L33.06 -56.49L32.41 -56.08L4.82 -30.79L4.44 -30.32L4.22 -29.91L4.07 -29.48L3.98 -28.88L4 -28.42L4.13 -27.82L4.38 -27.27L4.64 -26.89L5.07 -26.46L5.58 -26.13L6.3 -25.88L6.91 -25.81L34.27 -25.81L34.73 -25.85L35.18 -25.95L35.6 -26.13L36.11 -26.46L36.55 -26.9L36.88 -27.41L37.1 -27.98L37.2 -28.59Z"></path><path class="d4g-pc" fill="#1A1A1A" style="--d: 0.9s" d="M61.43 -69.77L61.36 -70.38L61.17 -70.96L60.87 -71.49L60.57 -71.84L60.22 -72.14L59.69 -72.45L59.26 -72.6L58.65 -72.7L45.05 -72.68L44.31 -72.51L43.64 -72.14L43.29 -71.84L42.99 -71.49L42.62 -70.82L42.49 -70.38L42.43 -69.77L42.43 -28.59L42.57 -27.84L42.75 -27.41L42.99 -27.02L43.29 -26.67L43.64 -26.37L44.31 -26.01L44.75 -25.88L45.36 -25.81L58.81 -25.83L59.55 -26.01L60.22 -26.37L60.57 -26.67L60.87 -27.02L61.23 -27.69L61.39 -28.28L61.43 -28.74Z"></path><path class="d4g-pc" fill="#C8175D" style="--d: 0s" d="M23.51 16.16L23.39 16.75L23.4 17.36L23.53 17.96L23.71 18.38L23.95 18.76L24.36 19.21L24.86 19.57L25.41 19.81L26.54 20.05L27.92 20.26L30.56 20.48L33.02 20.47L34.6 20.36L35.94 20.2L37.83 19.86L40.18 19.27L42.44 18.5L44.7 17.52L46.8 16.39L48.84 15.07L50.76 13.6L52.41 12.12L53.71 10.78L55.24 8.95L56.51 7.19L57.49 5.59L58.51 3.68L59.27 1.96L60.01 -0.07L60.53 -1.87L60.9 -3.49L61.24 -5.59L61.39 -7.24L61.46 -9.07L61.45 -17.99L61.36 -18.45L61.21 -18.88L60.9 -19.41L60.61 -19.76L60.13 -20.14L59.58 -20.42L59.14 -20.55L58.53 -20.62L45.17 -20.61L44.56 -20.52L44.13 -20.36L43.6 -20.06L43.25 -19.76L42.95 -19.41L42.71 -19.02L42.49 -18.45L42.41 -18L42.39 -9.16L42.28 -7.72L42.11 -6.83L41.88 -5.99L41.48 -4.94L41.08 -4.12L40.15 -2.7L39.15 -1.59L37.84 -0.51L36.57 0.26L35 0.91L33.55 1.27L32.15 1.42L30.27 1.35L29.5 1.45L29.06 1.61L28.65 1.83L28.06 2.34L27.7 2.84L27.46 3.41Z"></path></g></svg></template>
+<div id="d4g-load" role="status" aria-label="Loading"><svg class="d4g-wave" width="64" height="98" viewBox="0 -73.4 61.5 94.6" aria-hidden="true"><path class="d4g-pc" fill="#0269D0" style="--d: 0s; --x: -7px; --y: -6px" d="M0.14 -41.02L0.03 -40.57L0 -40.11L0.04 -39.65L0.15 -39.21L0.33 -38.78L0.57 -38.39L0.87 -38.05L1.23 -37.75L1.62 -37.51L2.05 -37.34L2.49 -37.24L2.95 -37.2L3.41 -37.24L3.86 -37.36L4.28 -37.53L4.67 -37.78L26.07 -57.39L26.34 -57.76L26.56 -58.16L26.71 -58.6L26.8 -59.21L26.76 -59.82L26.65 -60.26L26.47 -60.69L26.22 -61.08L25.81 -61.53L25.31 -61.88L24.74 -62.13L24.14 -62.25L23.68 -62.25L23.23 -62.19L20.8 -61.54L18.27 -60.64L15.79 -59.51L14.61 -58.87L13.11 -57.97L10.91 -56.42L9.15 -54.97L7.26 -53.12L5.75 -51.41L4.4 -49.62L2.97 -47.4L1.91 -45.43L0.97 -43.34Z"></path><path class="d4g-pc" fill="#00798A" style="--d: 0.09s; --x: -5px; --y: -1px" d="M37.2 -53.82L37.1 -54.59L36.94 -55.02L36.72 -55.42L36.44 -55.79L36.11 -56.11L35.45 -56.51L34.71 -56.72L34.25 -56.75L33.79 -56.71L33.06 -56.49L32.41 -56.08L4.82 -30.79L4.44 -30.32L4.22 -29.91L4.07 -29.48L3.98 -28.88L4 -28.42L4.13 -27.82L4.38 -27.27L4.64 -26.89L5.07 -26.46L5.58 -26.13L6.3 -25.88L6.91 -25.81L34.27 -25.81L34.73 -25.85L35.18 -25.95L35.6 -26.13L36.11 -26.46L36.55 -26.9L36.88 -27.41L37.1 -27.98L37.2 -28.59Z"></path><path class="d4g-pc" fill="#12805C" style="--d: 0.18s; --x: -8px; --y: 3px" d="M5.24 -20.58L4.49 -20.48L3.79 -20.2L3.18 -19.74L2.72 -19.14L2.42 -18.44L2.31 -17.69L2.4 -16.94L2.72 -16.15L3.67 -14.58L4.92 -12.78L6.06 -11.34L7.57 -9.68L9.15 -8.16L10.56 -6.98L12.33 -5.68L14.22 -4.48L15.43 -3.8L17 -3.03L18.27 -2.48L19.95 -1.86L21.62 -1.34L23.36 -0.91L24.72 -0.64L26.5 -0.39L28.69 -0.22L30.52 -0.19L32.72 -0.3L34.71 -0.54L35.3 -0.69L35.98 -1.06L36.44 -1.46L36.8 -1.96L37.1 -2.67L37.2 -3.43L37.2 -17.81L37.06 -18.56L36.73 -19.25L36.34 -19.72L35.74 -20.19L35.03 -20.48L34.27 -20.58Z"></path><path class="d4g-pc" fill="#C8175D" style="--d: 0.27s; --x: 5px; --y: 7px" d="M23.45 16.38L23.38 16.98L23.41 17.44L23.56 18.03L23.75 18.44L24.09 18.94L24.42 19.26L24.92 19.6L25.49 19.83L27.93 20.26L30.59 20.48L31.97 20.5L33.52 20.45L35.99 20.19L38.36 19.75L40.66 19.12L42.49 18.48L44.71 17.51L46.81 16.38L48.83 15.08L50.76 13.6L52.41 12.12L53.72 10.77L55.24 8.96L56.5 7.2L57.49 5.6L58.5 3.69L59.26 1.97L60.01 -0.06L60.53 -1.86L60.9 -3.5L61.23 -5.58L61.39 -7.25L61.46 -9.06L61.46 -17.87L61.36 -18.43L61.22 -18.85L60.94 -19.34L60.66 -19.69L60.14 -20.12L59.64 -20.38L59.1 -20.53L58.54 -20.58L45.12 -20.57L44.56 -20.48L44.13 -20.32L43.73 -20.1L43.29 -19.74L42.92 -19.3L42.7 -18.9L42.51 -18.36L42.43 -17.8L42.43 -3.44L42.39 -2.59L42.25 -1.75L42.03 -0.92L41.72 -0.12L41.4 0.54L40.61 1.71L39.61 2.74L38.42 3.59L37.13 4.21L35.79 4.58L33.69 4.86L31.57 5.01L28.7 5.06L27.94 5.27L27.54 5.48L27.18 5.75L26.66 6.35L26.36 6.96Z"></path><path class="d4g-pc" fill="#1A1A1A" style="--d: 0.36s; --x: 6px; --y: -6px" d="M61.43 -69.77L61.36 -70.38L61.17 -70.96L60.87 -71.49L60.57 -71.84L60.22 -72.14L59.69 -72.45L59.26 -72.6L58.65 -72.7L45.05 -72.68L44.31 -72.51L43.64 -72.14L43.29 -71.84L42.99 -71.49L42.62 -70.82L42.49 -70.38L42.43 -69.77L42.43 -28.59L42.57 -27.84L42.75 -27.41L42.99 -27.02L43.29 -26.67L43.64 -26.37L44.31 -26.01L44.75 -25.88L45.36 -25.81L58.81 -25.83L59.55 -26.01L60.22 -26.37L60.57 -26.67L60.87 -27.02L61.23 -27.69L61.39 -28.28L61.43 -28.74Z"></path></svg></div>
+<template id="sgds-banner-t"><div id="sgds-masthead" class="sgds-masthead"><div class="banner"><div class="container"><div class="masthead-layout"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="sg-crest" viewBox="0 0 20 20" fill="none" ><path d="M4.31179 7.0109C4.31179 7.0109 3.78527 7.78129 4.4749 8.77746C4.4749 8.77746 4.58365 8.27018 5.67275 8.27018H6.97989C8.21435 8.27018 9.13979 7.04881 8.55889 5.78895C8.55889 5.78895 9.42995 5.88317 9.72123 5.31901C10.0114 4.75544 9.70292 4.52966 9.26739 4.52966H7.07088C7.07088 4.9341 6.32687 4.9904 6.32687 4.52966H5.09241C5.09241 4.52966 4.16643 4.52966 4.14867 5.33797C4.14867 5.33797 4.35784 5.20641 4.56589 5.18803V5.40346C4.56589 5.40346 4.31179 5.45057 4.19361 5.51664C4.07599 5.58213 3.90344 5.7608 4.06711 6.22154C4.23023 6.68171 4.29403 6.84142 4.29403 6.84142C4.29403 6.84142 4.55757 6.60588 4.98422 6.60588H5.48356C6.37237 6.60588 6.20925 7.49864 5.31989 7.49864C4.43052 7.49864 4.3129 7.01032 4.3129 7.01032L4.31179 7.0109Z" fill="currentColor" /><path d="M8.94948 6.0808C8.94948 6.0808 9.24908 6.09976 9.46657 5.90271C9.46657 5.90271 11.4362 7.49118 8.51395 10.6859C5.59118 13.8813 7.85094 15.9494 7.85094 15.9494C7.85094 15.9494 7.32498 16.4751 7.62402 17.5C7.62402 17.5 6.40843 16.7894 5.47856 15.5823C4.13479 13.8382 3.31367 11.1697 7.00374 9.04116C7.00374 9.04116 9.43938 7.77268 8.94948 6.0808Z" fill="currentColor" /><path d="M5.93914 4.22922C5.93914 4.22922 6.33251 3.50249 7.24573 3.50249C7.96588 3.50249 8.13011 3.11988 8.13011 3.11988C8.13011 3.11988 8.44413 2.5 10.0298 2.5C11.4829 2.5 12.4621 3.00153 13.2544 3.67139C13.2544 3.67139 11.1183 2.2995 9.01282 4.22922H5.93914Z" fill="currentColor" /><path d="M14.8217 8.828C14.7612 6.5599 13.0668 4.12922 9.42448 4.2671C12.9825 1.14703 19.1543 8.11333 14.0711 11.7734C14.0711 11.7734 14.9216 10.517 14.8217 8.828Z" fill="currentColor" /><path d="M9.96927 4.51761C14.4106 4.37973 15.9962 9.89315 13.1278 12.3744L10.2478 13.8158C10.2478 13.8158 9.87273 12.5628 11.2648 11.0961C12.6568 9.6306 13.9994 6.88625 10.1518 5.08177C10.1518 5.08177 10.2245 4.70605 9.97038 4.51819L9.96927 4.51761Z" fill="currentColor" /><path d="M9.73904 5.75795C9.73904 5.75795 9.95708 5.54481 10.0298 5.36959C13.3331 6.79778 12.8133 9.21697 10.8403 11.2467C9.63029 12.537 10.0053 13.9284 10.0053 13.9284C10.0053 13.9284 8.52954 14.8803 8.02078 15.7076C8.02078 15.7076 5.88363 13.8233 8.84357 10.6957C11.748 7.62563 9.73904 5.75795 9.73904 5.75795Z" fill="currentColor" /></svg><div class="masthead-text-layout"><span>A Singapore Government Agency Website</span><div class="sgds-masthead-button" id="sgds-masthead-identify" role="button" tabindex="0" aria-expanded="false" aria-controls="sgds-masthead-content" ><span>How to identify</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="sgds-masthead-identify-icon" ><path fill-rule="evenodd" clip-rule="evenodd" d="M9.64645 7.14645C9.84171 6.95118 10.1583 6.95118 10.3536 7.14645L15.3536 12.1464C15.5488 12.3417 15.5488 12.6583 15.3536 12.8536C15.1583 13.0488 14.8417 13.0488 14.6464 12.8536L10 8.20711L5.35355 12.8536C5.15829 13.0488 4.84171 13.0488 4.64645 12.8536C4.45118 12.6583 4.45118 12.3417 4.64645 12.1464L9.64645 7.14645Z" fill="currentColor" /></svg></div></div></div></div></div><div class="panel"><div id="sgds-masthead-content" class="container sgds-masthead-content" inert ><div class="content-grid"><div class="wrapper"><div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="banner-icon" ><path fill-rule="evenodd" clip-rule="evenodd" d="M2 5.85166C2 5.61356 2.12699 5.39354 2.33315 5.27442L7.66648 2.19294C7.87284 2.07371 8.12716 2.07371 8.33352 2.19294L13.6669 5.27442C13.873 5.39354 14 5.61356 14 5.85166V6.66691C14 7.0351 13.7015 7.33357 13.3333 7.33357H12.6667V12.0002H13.3333C13.7015 12.0002 14 12.2987 14 12.6669V13.3336C14 13.7018 13.7015 14.0002 13.3333 14.0002H2.66667C2.29848 14.0002 2 13.7018 2 13.3336V12.6669C2 12.2987 2.29848 12.0002 2.66667 12.0002H3.33333V7.33357H2.66667C2.29848 7.33357 2 7.0351 2 6.66691V5.85166ZM5.33333 7.33357V12.0002H7V7.33357H5.33333ZM9 7.33357V12.0002H10.6667V7.33357H9ZM9 5.00024C9 5.55252 8.55229 6.00024 8 6.00024C7.44772 6.00024 7 5.55252 7 5.00024C7 4.44795 7.44772 4.00024 8 4.00024C8.55229 4.00024 9 4.44795 9 5.00024Z" fill="currentColor" /></svg></div><div class="content"><div class="title">Official website links end with .gov.sg</div><article>Government agencies communicate via .gov.sg websites (e.g. go.gov.sg/open).</article><a href="https://www.gov.sg/trusted-sites#govsites" class="trusted-websites-link" rel="noreferrer" target="_blank" >Trusted websites</a ></div></div><div class="wrapper"><div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="banner-icon" ><path fill-rule="evenodd" clip-rule="evenodd" d="M5.3335 6.66683H5.00016C4.07969 6.66683 3.3335 7.41302 3.3335 8.3335V13.0002C3.3335 13.9206 4.07969 14.6668 5.00016 14.6668H12.3335C13.254 14.6668 14.0002 13.9206 14.0002 13.0002V8.3335C14.0002 7.41302 13.254 6.66683 12.3335 6.66683H12.0002V4.66683C12.0002 2.82588 10.5078 1.3335 8.66683 1.3335C6.82588 1.3335 5.3335 2.82588 5.3335 4.66683V6.66683ZM6.66683 6.66683H10.6668V4.66683C10.6668 3.56226 9.7714 2.66683 8.66683 2.66683C7.56226 2.66683 6.66683 3.56226 6.66683 4.66683V6.66683Z" fill="currentColor" /></svg></div><div class="content"><div class="title">Secure websites use HTTPS</div><article> Look for a lock (<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="banner-icon-inline" ><path fill-rule="evenodd" clip-rule="evenodd" d="M5.83331 8.33317H5.41665C4.26605 8.33317 3.33331 9.26591 3.33331 10.4165V16.2498C3.33331 17.4004 4.26605 18.3332 5.41665 18.3332H14.5833C15.7339 18.3332 16.6666 17.4004 16.6666 16.2498V10.4165C16.6666 9.26591 15.7339 8.33317 14.5833 8.33317H14.1666V5.83317C14.1666 3.53198 12.3012 1.6665 9.99998 1.6665C7.69879 1.6665 5.83331 3.53198 5.83331 5.83317V8.33317ZM7.49998 8.33317H12.5V5.83317C12.5 4.45246 11.3807 3.33317 9.99998 3.33317C8.61927 3.33317 7.49998 4.45246 7.49998 5.83317V8.33317Z" fill="currentColor" /></svg >) or https:// as an added precaution. Share sensitive information only on official, secure websites. </article></div></div></div></div></div></div></template>
+<template id="sgds-footer-t"><footer class="sgds-footer"><section class="footer-top sgds-container"><div class="footer-header"><p class="footer-title">Digital4Good</p><p class="footer-description">This is a prototype. Names, figures and stories are samples.</p></div></section><section class="footer-bottom sgds-container"><div class="footer-mandatory-links"><ul><li><a href="#">Contact</a></li><li><a href="#">Feedback</a></li><li><a href="https://tech.gov.sg/report_vulnerability" target="_blank" rel="noopener noreferrer">Report Vulnerability</a></li><li><a href="#">Privacy Statement</a></li><li><a href="#">Terms of Use</a></li></ul><div class="footer-copyrights">© 2026, Government Technology Agency</div></div></section></footer></template>
+<template id="d4g-intro-t"><svg class="d4g-build" viewBox="0 -73.4 651.8 94.6" aria-hidden="true"><defs><clipPath id="d4gIn"><rect x="66" y="-90" width="600" height="112"></rect></clipPath></defs><g clip-path="url(#d4gIn)" transform="translate(5 0)"><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.020s" d="M107.1 0C129.3 0 142.7 -14 142.7 -36.5C142.7 -58.8 129.2 -72.8 107.6 -72.8H82.5V0ZM95.4 -11V-61.7H106.8C122.1 -61.7 129.6 -52.5 129.6 -36.5C129.6 -20.3 122.2 -11 106.4 -11Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.065s" d="M149.3 0H161.6V-51.6H149.3ZM155.4 -59.2C159.6 -59.2 162.8 -62.3 162.8 -66.3C162.8 -70.2 159.6 -73.2 155.4 -73.2C151.2 -73.2 148 -70.2 148 -66.3C148 -62.3 151.2 -59.2 155.4 -59.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.110s" d="M193.5 21.1C207.5 21.1 217.9 14.6 217.9 -1.3V-51.6H205.7V-43.9H205.6C202.2 -49.8 196.6 -52.6 189.9 -52.6C176.7 -52.6 167.7 -41.7 167.7 -26C167.7 -10.5 176.5 0.3 190 0.3C196.8 0.3 202.3 -2.4 205.6 -8.4H205.6V-0.6C205.6 7.3 201.2 11.6 193.5 11.6C187.7 11.6 183.5 9.2 182.3 4.8H170.2C171.6 14.8 179.9 21.1 193.5 21.1ZM192.9 -9.8C185.3 -9.8 180.2 -15.6 180.2 -26.2C180.2 -36.7 185.3 -42.5 192.9 -42.5C201 -42.5 206.2 -36.1 206.2 -26.2C206.2 -16.3 201 -9.8 192.9 -9.8Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.155s" d="M226.4 0H238.7V-51.6H226.4ZM232.5 -59.2C236.7 -59.2 239.9 -62.3 239.9 -66.3C239.9 -70.2 236.7 -73.2 232.5 -73.2C228.3 -73.2 225.2 -70.2 225.2 -66.3C225.2 -62.3 228.3 -59.2 232.5 -59.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.200s" d="M274.4 -51.6H263.9V-65.6H251.6V-51.6H242.6V-41.7H251.6V-13C251.6 -4.2 256.5 0 267 0H274.4V-9.9H269.2C265.2 -9.9 263.9 -11.1 263.9 -14.8V-41.7H274.4Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.245s" d="M295.5 0.8C303.9 0.8 308.3 -2.7 310.7 -7.3H310.9V0H323V-35.2C323 -45.9 315 -52.6 301.6 -52.6C288.1 -52.6 279.7 -45.8 279.2 -35.5H291C291.4 -39.9 295.4 -43 301.4 -43C307.3 -43 310.8 -39.9 310.8 -35.5V-35.1C310.8 -31.6 307.5 -31.4 298 -30.4C287.3 -29.2 277.7 -26.4 277.7 -14.6C277.7 -4.3 285.3 0.8 295.5 0.8ZM298.5 -8.3C293.2 -8.3 289.7 -10.7 289.7 -14.7C289.7 -19.4 294.2 -21.3 299.5 -22.1C304.6 -22.9 309.3 -23.7 310.8 -24.7V-19.1C310.8 -13.1 306.6 -8.3 298.5 -8.3Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.290s" d="M343.8 -72.8H331.5V0H343.8Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.335s" d="M349.6 -16.3H386.2V0H398.4V-16.3H408.5V-26.7H398.4V-72.8H382.6L349.6 -26.5ZM386.2 -26.7H362.6V-26.8L386.1 -59.9H386.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.380s" d="M446.5 1.2C464.9 1.2 478.3 -11.4 478.3 -29.1V-37.9H448.7V-27.7H465.6C465.5 -17.4 457.6 -10.4 446.8 -10.4C433.7 -10.4 425.4 -20.6 425.4 -36.3C425.4 -52.1 433.7 -62.4 446.7 -62.4C456 -62.4 462.9 -56.8 464.7 -48.6H477.8C475.7 -63.7 462.6 -73.9 446.4 -73.9C426.8 -73.9 412.4 -59.2 412.4 -36.3C412.4 -14.1 426.4 1.2 446.5 1.2Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.425s" d="M508.4 1.2C523.6 1.2 533.8 -9.7 533.8 -25.7C533.8 -41.7 523.6 -52.7 508.4 -52.7C493.2 -52.7 482.9 -41.7 482.9 -25.7C482.9 -9.7 493.2 1.2 508.4 1.2ZM508.4 -9.1C500.4 -9.1 495.4 -15.4 495.4 -25.7C495.4 -36.1 500.5 -42.4 508.4 -42.4C516.2 -42.4 521.3 -36 521.3 -25.7C521.3 -15.5 516.3 -9.1 508.4 -9.1Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.470s" d="M563 1.2C578.1 1.2 588.4 -9.7 588.4 -25.7C588.4 -41.7 578.1 -52.7 563 -52.7C547.8 -52.7 537.5 -41.7 537.5 -25.7C537.5 -9.7 547.8 1.2 563 1.2ZM563 -9.1C555 -9.1 550 -15.4 550 -25.7C550 -36.1 555.1 -42.4 563 -42.4C570.8 -42.4 575.9 -36 575.9 -25.7C575.9 -15.5 570.9 -9.1 563 -9.1Z"></path><path class="d4g-lt" fill="#1A1A1A" style="--d: 2.515s" d="M614.4 1C621.2 1 626.8 -1.9 630 -7.9H630.1V0H642.3V-72.8H629.9V-44.2H629.8C626.5 -49.9 621 -52.6 614.3 -52.6C601.1 -52.6 592.1 -41.7 592.1 -25.8C592.1 -9.8 600.9 1 614.4 1ZM617.3 -9.3C609.7 -9.3 604.6 -15.1 604.6 -25.8C604.6 -36.5 609.7 -42.4 617.3 -42.4C625.4 -42.4 630.6 -35.8 630.6 -25.8C630.6 -15.8 625.4 -9.3 617.3 -9.3Z"></path></g><g class="d4g-settle"><path class="d4g-pc" fill="#0269D0" style="--d: 0.68s" d="M0.14 -41.02L0.03 -40.57L0 -40.11L0.04 -39.65L0.15 -39.21L0.33 -38.78L0.57 -38.39L0.87 -38.05L1.23 -37.75L1.62 -37.51L2.05 -37.34L2.49 -37.24L2.95 -37.2L3.41 -37.24L3.86 -37.36L4.28 -37.53L4.67 -37.78L26.07 -57.39L26.34 -57.76L26.56 -58.16L26.71 -58.6L26.8 -59.21L26.76 -59.82L26.65 -60.26L26.47 -60.69L26.22 -61.08L25.81 -61.53L25.31 -61.88L24.74 -62.13L24.14 -62.25L23.68 -62.25L23.23 -62.19L20.8 -61.54L18.27 -60.64L15.79 -59.51L14.61 -58.87L13.11 -57.97L10.91 -56.42L9.15 -54.97L7.26 -53.12L5.75 -51.41L4.4 -49.62L2.97 -47.4L1.91 -45.43L0.97 -43.34Z"></path><path class="d4g-pc" fill="#12805C" style="--d: 0.24s" d="M5.24 -20.58L4.49 -20.48L3.79 -20.2L3.18 -19.74L2.72 -19.14L2.42 -18.44L2.31 -17.69L2.4 -16.94L2.72 -16.15L3.67 -14.58L4.92 -12.78L6.06 -11.34L7.57 -9.68L9.15 -8.16L10.56 -6.98L12.33 -5.68L14.22 -4.48L15.43 -3.8L17 -3.03L18.27 -2.48L19.95 -1.86L21.62 -1.34L23.36 -0.91L24.72 -0.64L26.5 -0.39L28.69 -0.22L30.52 -0.19L32.72 -0.3L34.71 -0.54L35.3 -0.69L35.98 -1.06L36.44 -1.46L36.8 -1.96L37.1 -2.67L37.2 -3.43L37.2 -17.81L37.06 -18.56L36.73 -19.25L36.34 -19.72L35.74 -20.19L35.03 -20.48L34.27 -20.58Z"></path><path class="d4g-pc" fill="#00798A" style="--d: 0.46s" d="M37.2 -53.82L37.1 -54.59L36.94 -55.02L36.72 -55.42L36.44 -55.79L36.11 -56.11L35.45 -56.51L34.71 -56.72L34.25 -56.75L33.79 -56.71L33.06 -56.49L32.41 -56.08L4.82 -30.79L4.44 -30.32L4.22 -29.91L4.07 -29.48L3.98 -28.88L4 -28.42L4.13 -27.82L4.38 -27.27L4.64 -26.89L5.07 -26.46L5.58 -26.13L6.3 -25.88L6.91 -25.81L34.27 -25.81L34.73 -25.85L35.18 -25.95L35.6 -26.13L36.11 -26.46L36.55 -26.9L36.88 -27.41L37.1 -27.98L37.2 -28.59Z"></path><path class="d4g-pc" fill="#1A1A1A" style="--d: 0.9s" d="M61.43 -69.77L61.36 -70.38L61.17 -70.96L60.87 -71.49L60.57 -71.84L60.22 -72.14L59.69 -72.45L59.26 -72.6L58.65 -72.7L45.05 -72.68L44.31 -72.51L43.64 -72.14L43.29 -71.84L42.99 -71.49L42.62 -70.82L42.49 -70.38L42.43 -69.77L42.43 -28.59L42.57 -27.84L42.75 -27.41L42.99 -27.02L43.29 -26.67L43.64 -26.37L44.31 -26.01L44.75 -25.88L45.36 -25.81L58.81 -25.83L59.55 -26.01L60.22 -26.37L60.57 -26.67L60.87 -27.02L61.23 -27.69L61.39 -28.28L61.43 -28.74Z"></path><path class="d4g-pc" fill="#C8175D" style="--d: 0s" d="M23.45 16.38L23.38 16.98L23.41 17.44L23.56 18.03L23.75 18.44L24.09 18.94L24.42 19.26L24.92 19.6L25.49 19.83L27.93 20.26L30.59 20.48L31.97 20.5L33.52 20.45L35.99 20.19L38.36 19.75L40.66 19.12L42.49 18.48L44.71 17.51L46.81 16.38L48.83 15.08L50.76 13.6L52.41 12.12L53.72 10.77L55.24 8.96L56.5 7.2L57.49 5.6L58.5 3.69L59.26 1.97L60.01 -0.06L60.53 -1.86L60.9 -3.5L61.23 -5.58L61.39 -7.25L61.46 -9.06L61.46 -17.87L61.36 -18.43L61.22 -18.85L60.94 -19.34L60.66 -19.69L60.14 -20.12L59.64 -20.38L59.1 -20.53L58.54 -20.58L45.12 -20.57L44.56 -20.48L44.13 -20.32L43.73 -20.1L43.29 -19.74L42.92 -19.3L42.7 -18.9L42.51 -18.36L42.43 -17.8L42.43 -3.44L42.39 -2.59L42.25 -1.75L42.03 -0.92L41.72 -0.12L41.4 0.54L40.61 1.71L39.61 2.74L38.42 3.59L37.13 4.21L35.79 4.58L33.69 4.86L31.57 5.01L28.7 5.06L27.94 5.27L27.54 5.48L27.18 5.75L26.66 6.35L26.36 6.96Z"></path></g></svg></template>
 <div id="app"></div>
 <script>
 {
   const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'about', 'admin', 'login', 'profile', 'story'];
-  const VER = '20261230-9'; // change with every release so browsers load the new pages
+  const VER = '20261230-10'; // change with every release so browsers load the new pages
   const REG = {};
   const app = document.getElementById('app'), pageCss = document.getElementById('d4g-page'), loader = document.getElementById('d4g-load');
   let cur = null, curSub = '', comp = null, tpl = null, want = null, pending = false;
@@ -147,6 +293,75 @@ img{max-width:100%}
   const pictures = () => Promise.race([wait(LOAD_MAX), Promise.all([document.fonts && document.fonts.ready].concat(
     Array.from(app.querySelectorAll('img')).filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight)
       .map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); }))))]);
+
+  // Shared by every page: <sgds-banner> and <sgds-footer-bar> in a page file become these.
+  const SHARED = { banner: document.getElementById('sgds-banner-t').innerHTML, footer: document.getElementById('sgds-footer-t').innerHTML.replace('2026', new Date().getFullYear()) };
+  const bannerToggle = b => {
+    const on = b.getAttribute('aria-expanded') !== 'true', box = app.querySelector('#sgds-masthead-content');
+    b.setAttribute('aria-expanded', String(on)); b.querySelector('.sgds-masthead-identify-icon').classList.toggle('show', on);
+    box.classList.toggle('show', on); box.inert = !on;
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest ? e.target : e.target.parentElement, b = t.closest('#sgds-masthead-identify'); if (b) bannerToggle(b);
+    if (t.closest('a[href="#"]')) e.preventDefault(); // links with nowhere to go yet
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'sgds-masthead-identify') { e.preventDefault(); bannerToggle(e.target); } });
+
+  // Story stacks on phones: how far each card has arrived (--in) and how far the next one covers it (--stk).
+  const PHONE = matchMedia('(max-width: 599px)'), unit = v => Math.max(0, Math.min(1, v));
+  let stackRaf = 0;
+  const stackFx = () => {
+    stackRaf = 0;
+    app.querySelectorAll('.skg').forEach(g => {
+      const cs = Array.from(g.querySelectorAll('.skc')), y0 = g.getBoundingClientRect().top - g.offsetTop;
+      cs.forEach((c, i) => {
+        const st = c.style, n = cs[i + 1], h = c.offsetHeight || 1;
+        if (!PHONE.matches) { ['--n', '--stk', '--in', '--top'].forEach(k => st.removeProperty(k)); return; }
+        st.setProperty('--top', Math.min(14 + Math.min(i, 3) * 12, innerHeight - h - 12) + 'px'); if (calm) return;
+        st.setProperty('--stk', (n ? unit((c.offsetTop + h - n.offsetTop) / h) : 0).toFixed(3));
+        st.setProperty('--in', (i ? unit((innerHeight - y0 - c.offsetTop) / (innerHeight * .55)) : 1).toFixed(3));
+      });
+    });
+  };
+  const stackSoon = () => { if (!stackRaf) stackRaf = requestAnimationFrame(stackFx); };
+  addEventListener('scroll', stackSoon, { passive: true }); addEventListener('resize', stackSoon);
+
+  // Menu sheet: scroll lock, focus, Escape, tap outside, drag down to close.
+  const menu = { open: false, btn: () => app.querySelector('.menuBtn'), box: () => app.querySelector('.mnav') };
+  // Any other pop-up on a page: the page behind stays put, focus goes in and loops, Escape closes it.
+  let modal = null, modalBack = null;
+  const lock = () => { document.documentElement.style.overflow = menu.open || modal ? 'hidden' : ''; };
+  const modalSync = () => {
+    const m = app.querySelector('[aria-modal="true"]:not(.mnav)'); if (m === modal) return;
+    if (m) { modalBack = document.activeElement; modal = m; lock(); requestAnimationFrame(() => { if (!m.contains(document.activeElement)) { const f = m.querySelector('#cf-no,[aria-label="Close"],button'); if (f) f.focus({ preventScroll: true }); } }); }
+    else { modal = null; lock(); if (modalBack && document.contains(modalBack)) modalBack.focus({ preventScroll: true }); }
+  };
+  const menuSync = () => {
+    const b = menu.btn(), on = !!b && b.getAttribute('aria-expanded') === 'true'; if (on === menu.open) return;
+    menu.open = on; lock();
+    const s = menu.box(); if (s) s.style.removeProperty('--drag');
+    if (on) { const f = s.querySelector('.mnX'); requestAnimationFrame(() => f && f.focus({ preventScroll: true })); } else if (b) b.focus({ preventScroll: true });
+  };
+  const menuClose = () => { if (menu.open) menu.btn().click(); };
+  document.addEventListener('click', e => {
+    if (!menu.open) return;
+    if (e.target.localName === 'header') { menuClose(); return; } // the dimmed page behind the sheet
+    const a = e.target.closest && e.target.closest('.mnav a'); if (!a) return;
+    e.preventDefault(); const to = a.getAttribute('href'); menuClose(); setTimeout(() => { location.hash = to; }, calm ? 0 : 260); // let the sheet leave first
+  });
+  document.addEventListener('keydown', e => {
+    const box = menu.open ? menu.box() : modal; if (!box) return;
+    if (e.key === 'Escape') { if (menu.open) menuClose(); else { const c = box.querySelector('#cf-no,[aria-label="Close"]'); if (c) c.click(); } return; }
+    if (e.key !== 'Tab') return;
+    const f = Array.from(box.querySelectorAll('a,button,input,select,textarea')).filter(x => x.offsetParent !== null || x.getClientRects().length), a = document.activeElement;
+    if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  matchMedia('(min-width:961px)').addEventListener('change', e => { if (e.matches) menuClose(); });
+  let drag0 = null, dragBy = 0, dragAt = 0;
+  document.addEventListener('touchstart', e => { const s = menu.open && e.target.closest('.mnav'); drag0 = s && s.scrollTop <= 0 ? e.touches[0].clientY : null; dragBy = 0; dragAt = performance.now(); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (drag0 == null) return; dragBy = Math.max(0, e.touches[0].clientY - drag0); const s = menu.box(); s.classList.toggle('drag', dragBy > 0); s.style.setProperty('--drag', dragBy + 'px'); }, { passive: true });
+  const dragEnd = e => { if (drag0 == null) return; drag0 = null; const s = menu.box(); if (!s) return; s.classList.remove('drag'); const flick = dragBy > 30 && dragBy / (performance.now() - dragAt) > .5; if (e.type === 'touchend' && (dragBy > 90 || flick)) menuClose(); else s.style.setProperty('--drag', '0px'); };
+  document.addEventListener('touchend', dragEnd); document.addEventListener('touchcancel', dragEnd);
 
   // Opening: the logo builds itself every time the site is opened or refreshed, whichever page comes first.
   // Not between pages; that is the loading mark. A click or any key skips it. Off for people who ask for reduced motion.
@@ -203,6 +418,7 @@ img{max-width:100%}
       if (w) {
         const v = look(w[1], sc);
         if (n.slice(0, 2) === 'on') { if (typeof v === 'function') h[n] = n === 'onsubmit' ? (e => { e.preventDefault(); v(e); }) : v; continue; }
+        if (typeof v === 'boolean' && n.startsWith('aria-')) { a[n] = String(v); continue; } // aria states need the words true and false
         if (v === false || v == null) continue;
         a[n] = v === true ? '' : String(v);
       } else a[n] = raw.indexOf('{{') < 0 ? raw : raw.replace(HOLE, (m, p) => str(look(p, sc)));
@@ -247,6 +463,7 @@ img{max-width:100%}
     const box = document.createElement('div');
     tpl.content.childNodes.forEach(c => build(c, [vals], box));
     kids(app, box);
+    menuSync(); modalSync(); stackSoon();
   };
   const schedule = c => () => { if (c !== comp || pending) return; pending = true; Promise.resolve().then(render); };
 
@@ -256,7 +473,7 @@ img{max-width:100%}
     if (mount.warm) document.body.classList.remove('d4g-still');
     comp = null; app.textContent = ''; document.documentElement.className = ''; authClass();
     pageCss.textContent = p.meta.css; // the browser title stays "Digital4Good" on every page
-    tpl = document.createElement('template'); tpl.innerHTML = p.meta.html;
+    tpl = document.createElement('template'); tpl.innerHTML = p.meta.html.replace('<sgds-banner></sgds-banner>', SHARED.banner).replace('<sgds-footer-bar></sgds-footer-bar>', SHARED.footer);
     const C = p.factory(DCLogic);
     comp = new C({}); comp.__r = schedule(comp);
     cur = route; render();
@@ -273,7 +490,12 @@ img{max-width:100%}
   const fetchPage = route => {
     if (REG[route] || fetchPage[route]) return; fetchPage[route] = 1;
     const s = document.createElement('script'); s.src = 'pages/' + route + '.js?v=' + VER; s.async = true;
-    s.onerror = () => { fetchPage[route] = 0; };
+    s.onerror = () => {
+      fetchPage[route] = 0; s.remove(); if (want !== route) return;
+      uncover(); if (cur) { want = cur; history.replaceState(null, '', '#' + cur); }
+      let m = document.getElementById('d4g-msg'); if (m) m.remove();
+      m = document.createElement('div'); m.id = 'd4g-msg'; m.setAttribute('role', 'alert'); m.textContent = "That page couldn't load. Check your connection and try again."; document.body.appendChild(m); setTimeout(() => m.remove(), 6000);
+    };
     document.head.appendChild(s);
   };
   const PRE = (window.D4G && window.D4G.q) || [];
