@@ -32,6 +32,7 @@ img{max-width:100%}
 <script>
 {
   const ROUTES = ['home', 'programmes', 'programme', 'impact', 'community', 'about', 'admin', 'login', 'profile'];
+  const VER = '20261230-4'; // change with every release so browsers load the new pages
   const REG = {};
   const app = document.getElementById('app'), pageCss = document.getElementById('d4g-page'), loader = document.getElementById('d4g-load');
   let cur = null, comp = null, tpl = null, want = null, pending = false;
@@ -137,7 +138,7 @@ img{max-width:100%}
   };
   const fetchPage = route => {
     if (REG[route] || fetchPage[route]) return; fetchPage[route] = 1;
-    const s = document.createElement('script'); s.src = 'pages/' + route + '.js'; s.async = true;
+    const s = document.createElement('script'); s.src = 'pages/' + route + '.js?v=' + VER; s.async = true;
     s.onerror = () => { fetchPage[route] = 0; };
     document.head.appendChild(s);
   };
